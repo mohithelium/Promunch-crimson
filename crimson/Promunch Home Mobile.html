@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Promunch · Home (Mobile)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=Assistant:wght@400;600;700&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;700&family=Poppins:wght@500;600;700;800&family=Work+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Manrope:wght@400;600;700&family=Jost:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700;800&family=Anton&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="home-mobile.css" />
+
+<style id="pm-baked">.nav,.m-nav{background:#fff !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;box-shadow:0 6px 20px rgba(26,23,20,.10) !important;}:root,body{--ink:#AF272F !important;--ink-2:#AF272F !important;--mute:#C97B80 !important;--hair:#F1DADC !important;--paper:#FFFFFF !important;--bg:#FFFFFF !important;--accent:#AF272F !important;--accent-deep:#8E1F26 !important;}body{background:#fff !important;}.announce,.m-announce{background:#fff !important;color:#AF272F !important;border-bottom:1px solid #F1DADC !important;margin:0 !important;}.announce b,.m-announce b{color:#AF272F !important;}.game{background:linear-gradient(135deg,#8E1F26 0%,#AF272F 45%,#C9332B 100%) !important;}.game-dots{background-image:radial-gradient(rgba(142,31,38,.5) 2px,transparent 2.5px) !important;}.footer::before{background:linear-gradient(120deg,#AF272F,#8E1F26,#C9332B,#AF272F) !important;background-size:300% 300% !important;}.occ-expand::before{background:linear-gradient(180deg,rgba(142,31,38,.34) 0%,rgba(142,31,38,.52) 28%,rgba(142,31,38,.86) 66%,rgba(142,31,38,.96) 100%) !important;}.occ-tile.active::after{background:linear-gradient(180deg,rgba(142,31,38,0) 40%,rgba(142,31,38,.55) 100%) !important;}</style>
+</head>
+<body>
+
+  <div class="announce">FREE SHIPPING OVER ₹499 · <b>₹50 OFF</b> CODE FRESH50</div>
+
+  <header class="nav" id="nav">
+    <div class="inner">
+      <a class="logo" href="Promunch Home Mobile.html"><img src="../assets/logo-promunch.png" alt="Promunch" style="height:26px;width:auto;display:block;"></a>
+      <div class="tools">
+        <a class="cart" href="#" aria-label="Cart"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L22 7H6"></path><circle cx="9" cy="21" r="1"></circle><circle cx="18" cy="21" r="1"></circle></svg></a>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DRAWER -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu">
+    <div class="d-head">
+      <a class="logo" href="Promunch Home Mobile.html"><img src="../assets/logo-promunch.png" alt="Promunch" style="height:26px;width:auto;display:block;"></a>
+      <button class="d-close" id="dClose" aria-label="Close">✕</button>
+    </div>
+    <nav class="d-links">
+      <a href="#compare">Why us</a>
+      <a href="#collections">Shop</a>
+      <a href="Promunch PDP v7.html">Edamame</a>
+      <a href="#game">Play &amp; win</a>
+      <a href="#ugc">@promunch</a>
+    </nav>
+    <div class="d-foot">
+      <a class="d-shop" href="#collections">Shop now →</a>
+      <div class="d-social"><a href="#ugc">Instagram</a><a href="#">YouTube</a><a href="#">X</a></div>
+    </div>
+  </aside>
+
+  <span id="top"></span>
+
+  <!-- SCROLL-TO-PLAY HERO -->
+  <section class="scene" id="scene">
+    <div class="scene-sticky">
+      <div class="scene-bg"></div>
+
+      <div class="stage3d">
+        <img class="hpack" id="packMasala" src="../assets/pack-masala.png" alt="Promunch Masala Mania edamame">
+        <img class="hpack" id="packRock" src="../assets/pack-rocksalt.png" alt="Promunch Himalayan Rock Salt edamame">
+        <img class="hpack" id="packIndori" src="../assets/pack-indori.png" alt="Promunch Indori Chatka edamame">
+      </div>
+
+      <img class="hpackopen" id="hpackopen" src="../assets/pack-open.png" alt="Open Promunch pack">
+      <div class="beanstream" id="beanstream"></div>
+      <img class="hbowl" id="hbowl" src="../assets/hero-bowl-filled.png" alt="Bowl of Promunch edamame">
+
+      <div class="bean-info" id="beanInfo">
+        <div class="bi-num">In olive oil.</div>
+        <div class="bi-sub">0 palm oil</div>
+      </div>
+      <div class="final-stat" id="finalStat">
+        <div class="fs-num">42g<span>protein</span></div>
+        <a class="fs-cta" href="#collections">Shop the lineup</a>
+      </div>
+
+      <div class="scene-cap cap-top" id="cap">
+        <div class="cap-ey" id="capEy">★ India's 1st protein namkeen</div>
+        <div class="cap-h" id="capH">Crunch<br>with benefits.</div>
+        <a class="cap-cta" id="capCta" href="#collections">Shop the lineup</a>
+      </div>
+
+      <div class="scroll-hint" id="scrollHint">SCROLL ↓</div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marq"><span>BYE BYE PROTEIN BARS <i>✦</i> MAKHANA WHO? <i>✦</i> BAKED NOT FRIED <i>✦</i> NO PALM OIL <i>✦</i> CHIPS COULD NEVER <i>✦</i> BYE BYE PROTEIN BARS <i>✦</i> MAKHANA WHO? <i>✦</i> BAKED NOT FRIED <i>✦</i> NO PALM OIL <i>✦</i> CHIPS COULD NEVER <i>✦</i> </span></div>
+
+  <!-- COMPARISON -->
+  <section class="compare" id="compare">
+    <div class="reveal sechead">
+      <div class="kicker">★ Why do people even eat makhana?</div>
+      <h2>The math is <em>brutal.</em></h2>
+      <p>Per 100g, against the snacks you'd usually reach for. Tap a nutrient.</p>
+    </div>
+
+    <div class="nutcmp reveal">
+      <div class="nc-col is-win">
+        <div class="nc-bowl"><img src="../assets/cmp-promunch.jpg" alt="PROMUNCH"></div>
+        <div class="nc-name"><b>PROMUNCH</b><span>Edamame</span></div>
+        <div class="nc-stat"><div class="nc-l">Protein</div><div class="nc-v">42.9g</div></div>
+        <div class="nc-stat"><div class="nc-l">Fibre</div><div class="nc-v">12.3g</div></div>
+        <div class="nc-stat"><div class="nc-l">Calories</div><div class="nc-v">428 kcal</div></div>
+        <div class="nc-stat"><div class="nc-l">Fat</div><div class="nc-v">15.86g</div></div>
+      </div>
+      <div class="nc-col">
+        <div class="nc-bowl"><img src="../assets/cmp-makhana.jpg" alt="Makhana"></div>
+        <div class="nc-name"><b>Makhana</b></div>
+        <div class="nc-stat"><div class="nc-l">Protein</div><div class="nc-v">7.8g</div></div>
+        <div class="nc-stat"><div class="nc-l">Fibre</div><div class="nc-v">11.8g</div></div>
+        <div class="nc-stat"><div class="nc-l">Calories</div><div class="nc-v">480 kcal</div></div>
+        <div class="nc-stat"><div class="nc-l">Fat</div><div class="nc-v">18.5g</div></div>
+      </div>
+      <div class="nc-col">
+        <div class="nc-bowl"><img src="../assets/food-chips.png" alt="Potato Chips"></div>
+        <div class="nc-name"><b>Potato Chips</b></div>
+        <div class="nc-stat"><div class="nc-l">Protein</div><div class="nc-v">7.2g</div></div>
+        <div class="nc-stat"><div class="nc-l">Fibre</div><div class="nc-v">5.2g</div></div>
+        <div class="nc-stat"><div class="nc-l">Calories</div><div class="nc-v">537 kcal</div></div>
+        <div class="nc-stat"><div class="nc-l">Fat</div><div class="nc-v">33.1g</div></div>
+      </div>
+      <div class="nc-col">
+        <div class="nc-bowl"><img src="../assets/cmp-peanuts.jpg" alt="Peanuts"></div>
+        <div class="nc-name"><b>Peanuts</b></div>
+        <div class="nc-stat"><div class="nc-l">Protein</div><div class="nc-v">23.1g</div></div>
+        <div class="nc-stat"><div class="nc-l">Fibre</div><div class="nc-v">5.38g</div></div>
+        <div class="nc-stat"><div class="nc-l">Calories</div><div class="nc-v">558 kcal</div></div>
+        <div class="nc-stat"><div class="nc-l">Fat</div><div class="nc-v">40.26g</div></div>
+      </div>
+    </div>
+    <div class="cmp-foot">*Per 100g. Values are typical and subject to natural variation.</div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section class="collections" id="collections">
+    <div class="reveal sechead">
+      <div class="kicker">★ Three ways to win 4pm</div>
+      <h2>Pick your <em>crunch.</em></h2>
+    </div>
+    <div class="col-grid">
+      <a class="col-card reveal" href="Promunch Collection.html#soya">
+        <div class="ph"><img src="../assets/soya-crunchies.webp" alt="Promunch Soya Crunchies"></div>
+        <div class="col-body"><div class="ct-k">01</div><h3>Soya Crunchies</h3><span class="go">Shop →</span></div>
+      </a>
+      <a class="col-card reveal" href="Promunch Collection.html#edamame">
+        <div class="ph"><img src="../assets/edamame-collection.jpg" alt="Edamame"></div>
+        <div class="col-body"><div class="ct-k">02 · Best seller</div><h3>Edamame</h3><span class="go">Shop →</span></div>
+      </a>
+      <a class="col-card reveal" href="Promunch Collection.html#rest">
+        <div class="ph"><img src="../assets/rest-snacks.webp" alt="Promunch Soya Chips and Soya Sticks"></div>
+        <div class="col-body"><div class="ct-k">03</div><h3>The Rest of Snacks</h3><span class="go">Shop →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="game" id="game">
+    <div class="reveal sechead">
+      <div class="kicker">★ Play for a perk</div>
+      <h2>Hit your <em>macros.</em></h2>
+      <p>Catch good food to hit 120g protein — dodge the junk. Stay under 1800 kcal to win 20% off.</p>
+    </div>
+    <div class="game-stage reveal">
+      <div class="game-hud">
+        <div class="g-macro is-p">
+          <div class="g-macro-top">PROTEIN <b id="gP">0</b><span>/120g</span></div>
+          <div class="g-meter"><div class="g-meter-fill" id="gPMeter"></div></div>
+        </div>
+        <div class="g-macro is-c">
+          <div class="g-macro-top">CALORIES <b id="gC">0</b><span>/1800</span></div>
+          <div class="g-meter"><div class="g-meter-fill" id="gCMeter"></div></div>
+        </div>
+        <div class="g-time">TIME <b id="gTime">45</b>s</div>
+      </div>
+      <div class="game-area" id="gArea">
+        <div class="g-bowl" id="gBowl"></div>
+        <div class="g-overlay" id="gStart">
+          <button class="g-btn" id="gBtn">Start game</button>
+          <div class="g-howto">Drag to move the bowl · catch good food, dodge the junk</div>
+        </div>
+        <div class="g-overlay g-result hide" id="gEnd">
+          <div class="g-result-k" id="gResultK">Nice munching!</div>
+          <div class="g-result-h" id="gResultH">You scored 0g</div>
+          <div class="g-coupon"><span id="gCode">CRUNCH10</span><button id="gCopy">Copy</button></div>
+          <div class="g-result-cap" id="gResultCap">Use at checkout for a treat.</div>
+          <button class="g-btn g-again" id="gAgain">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story">
+    <div class="story-row reveal">
+      <div class="story-media"><img src="../assets/post-gym.jpg" alt="Post gym snack"></div>
+      <div class="story-tx">
+        <div class="kicker">★ Real fuel, not chalk</div>
+        <h3>Hits harder<br>than your shake.</h3>
+        <p>42g of plant protein per 100g, baked not fried. Tastes like a snack, works like a supplement.</p>
+      </div>
+    </div>
+    <div class="story-row reveal">
+      <div class="story-media"><img src="../assets/desk-3pm.jpg" alt="Desk snack"></div>
+      <div class="story-tx">
+        <div class="kicker">★ No 4pm crash</div>
+        <h3>Quietly retiring<br>your snack drawer.</h3>
+        <p>Low calories, high fibre, slow-burn energy. Keep one at your desk — your 3pm self will thank you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- UGC -->
+  <section class="ugc" id="ugc">
+    <div class="reveal sechead">
+      <div class="kicker">★ 12,400+ posts</div>
+      <h2>Tag <em>#promunch</em></h2>
+    </div>
+    <div class="ugc-track">
+      <div class="ugc-lane" id="ugcLane">
+        <div class="ug"><img src="../assets/couch-11pm.jpg" alt=""><span class="h">@arjunfits</span></div>
+        <div class="ug"><img src="../assets/post-gym.jpg" alt=""><span class="h">@neha.eats</span></div>
+        <div class="ug"><img src="../assets/desk-3pm.jpg" alt=""><span class="h">@desksnacks</span></div>
+        <div class="ug"><img src="../assets/masala-mania.jpg" alt=""><span class="h">@spicelife</span></div>
+        <div class="ug"><img src="../assets/indori-chatka.jpg" alt=""><span class="h">@indori.foodie</span></div>
+        <div class="ug"><img src="../assets/himalayan-rock-salt.jpg" alt=""><span class="h">@cleanmunch</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIG WORDMARK -->
+  <section class="bigmark reveal">
+    <div class="bigmark-tag">★ Your munchy pal</div>
+    <div class="bigmark-word">PROMUNCH</div>
+  </section>
+
+  <!-- SUBSCRIBE -->
+  <section class="subscribe">
+    <div class="reveal">
+      <div class="kicker">★ Join the munchers</div>
+      <h2>₹50 off your<br>first box.</h2>
+      <p>Drops, restocks, and snack-worthy emails. No spam, no apologies.</p>
+      <div class="form"><input type="email" placeholder="your@email.com" /><button class="go">Join</button></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <div class="logo">PROMUNCH</div>
+        <div class="blurb">India's first protein namkeen. Baked, never fried. No palm oil, no maida, no apologies.</div>
+      </div>
+      <div class="col"><h4>Shop</h4><a href="#collections">Soya Crunchies</a><a href="Promunch PDP v7.html">Edamame</a><a href="#collections">All Snacks</a></div>
+      <div class="col"><h4>Company</h4><a href="#">Our Story</a><a href="#">Support</a><a href="#">Contact</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Promunch</span><span>FSSAI Certified · Made in India</span></div>
+  </footer>
+
+  <script src="home-mobile.js"></script>
+<style>
+.pm-scrim{position:fixed;inset:0;background:rgba(17,17,17,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:9000;}
+.pm-scrim.on{opacity:1;pointer-events:auto;}
+.pm-cart{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:90vw;background:#fff;z-index:9001;transform:translateX(100%);transition:transform .36s cubic-bezier(.2,.85,.25,1);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(26,23,20,.2);font-family:Assistant,system-ui,sans-serif;}
+.pm-cart.on{transform:translateX(0);}
+.pm-cart h3{font-family:"Archivo Black",sans-serif;font-size:20px;text-transform:uppercase;margin:0;color:#1A1714;}
+.pm-ch{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid #ECE7DE;}
+.pm-cx{width:36px;height:36px;border:1.5px solid #1A1714;border-radius:50%;background:#fff;cursor:pointer;font-size:15px;}
+.pm-citem{display:flex;gap:14px;padding:20px 24px;border-bottom:1px solid #ECE7DE;align-items:center;}
+.pm-citem img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#FAF7F2;}
+.pm-citem .nm{font-family:"Archivo Black",sans-serif;font-size:14px;text-transform:uppercase;color:#1A1714;}
+.pm-citem .mt{font-family:"JetBrains Mono",monospace;font-size:11px;color:#8A8278;margin-top:4px;}
+.pm-citem .pr{margin-left:auto;font-family:"Archivo Black",sans-serif;font-size:15px;color:#1A1714;}
+.pm-cf{margin-top:auto;padding:22px 24px;border-top:1px solid #ECE7DE;}
+.pm-crow{display:flex;justify-content:space-between;font-family:"Archivo Black",sans-serif;font-size:17px;text-transform:uppercase;margin-bottom:16px;color:#1A1714;}
+.pm-cbtn{display:block;width:100%;background:#AF272F;color:#fff;border:0;border-radius:14px;padding:18px;font-family:"Archivo Black",sans-serif;font-size:14px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-align:center;}
+.pm-cbtn:hover{background:#8E1F26;}
+/* logo-img-fix */ .logo::after{display:none !important;} .nav .logo img,.m-nav .logo img,.drawer .logo img,.d-head .logo img{height:26px;width:auto;}
+</style><div class="pm-scrim" id="pmScrim"></div>
+<aside class="pm-cart" id="pmCart" aria-label="Cart">
+  <div class="pm-ch"><h3>Your cart</h3><button class="pm-cx" id="pmCx" aria-label="Close">✕</button></div>
+  <div class="pm-citem"><img src="../assets/masala-mania.jpg" alt=""><div><div class="nm">Masala Mania</div><div class="mt">Subscribe · 6 packs</div></div><div class="pr">₹510</div></div>
+  <div class="pm-citem"><img src="../assets/indori-chatka.jpg" alt=""><div><div class="nm">Indori Chatka</div><div class="mt">One-time · 6 packs</div></div><div class="pr">₹600</div></div>
+  <div class="pm-cf"><div class="pm-crow"><span>Subtotal</span><span>₹1,110</span></div><button class="pm-cbtn">Checkout →</button></div>
+</aside>
+<script>(function(){var c=document.getElementById("pmCart"),sc=document.getElementById("pmScrim"),cx=document.getElementById("pmCx");function op(e){if(e)e.preventDefault();c.classList.add("on");sc.classList.add("on");}function cl(){c.classList.remove("on");sc.classList.remove("on");}document.querySelectorAll(".cart,.nav .cart,.m-nav .cart,[aria-label=\"Cart\"],[aria-label=\"Open cart\"],#cartBtn").forEach(function(a){a.addEventListener("click",op);});cx.addEventListener("click",cl);sc.addEventListener("click",cl);document.addEventListener("keydown",function(e){if(e.key==="Escape")cl();});})();</script>
+</body>
+</html>

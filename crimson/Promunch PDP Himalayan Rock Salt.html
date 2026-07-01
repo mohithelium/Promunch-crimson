@@ -1,0 +1,914 @@
+<!DOCTYPE html><html lang="en"><head>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promunch · PDP v7</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --ink:#111111;
+    --ink-2:#333333;
+    --mute:#6B6B6B;
+    --hair:#EAEAEA;
+    --line:#E5E5E5;
+
+    /* Brand system */
+    --orange:#AF272F;       /* action / energy */
+    --orange-deep:#8E1F26;  /* hover */
+    --orange-tint:#F6E2E3;
+
+    --blue:#AF272F;         /* freshness / ingredients */
+    --blue-tint:#EAF6FF;
+
+    --purple:#AF272F;       /* brand / story / highlights */
+    --purple-tint:#F0EEFF;
+  }
+  *{box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+  html,body{margin:0;padding:0;background:#EFEDE8;color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;}
+
+  /* PHONE FRAME */
+  .stage{display:block;padding:0;min-height:100vh;box-sizing:border-box;}
+  .pdp{
+    width:100%;background:var(--bg);color:var(--ink);
+    position:relative;border-radius:0;overflow:hidden;
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    
+  }
+  .scroll{flex:1;overflow-y:auto;padding-bottom:88px;-webkit-overflow-scrolling:touch;}
+
+  /* === HERO — SOLID BLUE === */
+  .hero{background:var(--blue);padding:14px 18px 24px;position:relative;}
+  .hero .head{display:flex;justify-content:space-between;align-items:center;}
+  .hero .head .logo{font-family:'Archivo Black';font-size:14px;letter-spacing:.04em;color:#fff;}
+  .hero .head .ic{display:flex;gap:10px;align-items:center;}
+  .hero .crumb{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.18em;color:#fff;opacity:.85;text-transform:uppercase;margin-top:14px;}
+
+  /* Product image — photo on orange */
+  .hero .pic{
+    margin-top:12px;height:340px;border-radius:22px;
+    background:#fff;
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero .pic img.product{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .hero .pic .badge{
+    position:absolute;top:14px;left:14px;background:var(--ink);color:#fff;
+    font-family:'Archivo Black';font-size:10px;padding:7px 12px;border-radius:999px;letter-spacing:.06em;
+  }
+  .hero .pic .corner-tag{
+    position:absolute;top:14px;right:14px;background:var(--bg);color:var(--purple);
+    font-family:'Archivo Black';font-size:10px;padding:7px 12px;border-radius:999px;letter-spacing:.06em;
+    border:1.5px solid var(--purple);
+  }
+  .hero .pic .swatches{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;}
+  .hero .pic .swatches span{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.18);}
+  .hero .pic .swatches span.on{background:var(--ink);width:22px;border-radius:4px;}
+
+  .hero h1{
+    font-family:'Archivo Black';color:#fff;font-size:42px;line-height:.92;letter-spacing:-.03em;
+    margin:18px 0 0;text-transform:uppercase;
+  }
+  .hero h1 em{font-style:normal;color:#fff;}
+  .hero .lede{color:rgba(255,255,255,.92);font-size:14px;line-height:1.45;margin:12px 0 0;}
+  .hero .lede b{color:#fff;font-weight:700;}
+  .hero .stars{display:flex;gap:8px;align-items:center;margin-top:14px;color:#fff;font-size:12px;}
+  .hero .stars b{font-family:'Archivo Black';font-size:14px;}
+  .hero .stars .s{color:#fff;font-family:'Archivo Black';letter-spacing:.04em;}
+
+  /* FLAVOR PICKER */
+  .flavors{padding:22px 18px 8px;background:var(--bg);}
+  .flavors .lbl{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase;}
+  .flavors .row{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px;}
+  .flavors .chip{
+    flex:0 0 auto;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;
+    font-size:12px;font-weight:700;background:var(--bg);white-space:nowrap;color:var(--ink);
+  }
+  .flavors .chip.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+
+  /* PRICE BLOCK */
+  .price-blk{padding:18px;background:var(--bg);}
+  .price-blk .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .opt{
+    border:1.5px solid var(--line);border-radius:18px;padding:16px 14px;background:var(--bg);
+    position:relative;cursor:pointer;color:var(--ink);
+  }
+  .opt.on{border-color:var(--ink);border-width:2px;}
+  .opt .save{
+    position:absolute;top:-9px;left:14px;background:var(--orange);color:#fff;
+    font-family:'Archivo Black';font-size:9px;padding:4px 9px;border-radius:6px;letter-spacing:.06em;
+  }
+  .opt .t{font-family:'Archivo Black';font-size:11px;letter-spacing:.04em;text-transform:uppercase;}
+  .opt .p{font-family:'Archivo Black';font-size:24px;margin-top:6px;letter-spacing:-.02em;}
+  .opt .s{font-size:11px;color:var(--mute);margin-top:2px;}
+  .opt .strike{text-decoration:line-through;color:var(--mute);font-family:'Space Grotesk';font-weight:500;font-size:13px;margin-left:6px;}
+
+  .qty{display:flex;align-items:center;gap:10px;margin-top:14px;justify-content:space-between;}
+  .qty .stepper{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;}
+  .qty .stepper b{font-family:'Archivo Black';font-size:14px;}
+  .qty .stepper button{background:none;border:none;font-size:18px;font-family:'Archivo Black';color:var(--ink);cursor:pointer;padding:0;width:18px;}
+  .qty .deliver{font-size:11px;color:var(--mute);text-align:right;}
+  .qty .deliver b{color:var(--ink);font-weight:700;}
+
+  /* DELIVERY ROW — light orange tint info card */
+  .delivery{
+    margin:0 18px;background:var(--orange-tint);
+    display:grid;grid-template-columns:1fr 1fr 1fr;border-radius:18px;overflow:hidden;
+  }
+  .delivery > div{padding:14px 8px;text-align:center;border-right:1px solid rgba(17,17,17,.06);}
+  .delivery > div:last-child{border-right:none;}
+  .delivery .ic{font-family:'Archivo Black';font-size:14px;color:var(--orange);}
+  .delivery .l{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;margin-top:4px;}
+  .delivery .v{font-size:11px;font-weight:700;margin-top:2px;color:var(--ink);}
+
+  /* MARQUEE — solid orange (urgency / energy strip between sections) */
+  .marq{
+    background:var(--orange);color:#fff;
+    padding:11px 0;font-family:'Archivo Black';font-size:12px;letter-spacing:.18em;
+    overflow:hidden;white-space:nowrap;text-transform:uppercase;
+    margin-top:24px;
+  }
+  .marq span{display:inline-block;animation:scroll 22s linear infinite;}
+  .marq i{font-style:normal;color:#fff;opacity:.6;margin:0 14px;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* === WHY PROMUNCH — SOLID PURPLE (brand storytelling) === */
+  .why{
+    background:var(--purple);color:#fff;
+    padding:54px 22px 60px;
+  }
+  .why .kicker{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:.8;}
+  .why h2{
+    font-family:'Archivo Black';font-size:46px;line-height:.92;letter-spacing:-.03em;margin:14px 0 0;
+    text-transform:uppercase;color:#fff;
+  }
+  .why h2 .strike{text-decoration:line-through;text-decoration-thickness:3px;opacity:.55;}
+  .why p{margin:18px 0 0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.9);}
+
+  /* STATS — sits on white below purple, white card */
+  .stats{
+    margin:0 18px;transform:translateY(-30px);background:var(--bg);border-radius:22px;
+    display:grid;grid-template-columns:1fr 1fr;overflow:hidden;
+    box-shadow:0 14px 40px rgba(0,0,0,.08);
+    border:1px solid var(--line);
+  }
+  .stats > div{
+    padding:24px 18px;border-right:1px solid var(--line);border-top:1px solid var(--line);
+  }
+  .stats > div:nth-child(2n){border-right:none;}
+  .stats > div:nth-child(-n+2){border-top:none;}
+  .stats .num{font-family:'Archivo Black';font-size:46px;line-height:.85;letter-spacing:-.02em;color:var(--ink);}
+  .stats .num.purple{color:var(--purple);}
+  .stats .num.blue{color:var(--blue);}
+  .stats .num.orange{color:var(--orange);}
+  .stats .lbl{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:6px;}
+
+  /* === VS COMPARISON — clean white === */
+  .vs{
+    background:var(--bg);padding:8px 22px 36px;
+  }
+  .vs .kicker{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.2em;color:var(--purple);text-transform:uppercase;}
+  .vs h3{font-family:'Archivo Black';font-size:34px;line-height:.92;margin:8px 0 4px;text-transform:uppercase;letter-spacing:-.025em;color:var(--ink);}
+  .vs h3 em{font-style:normal;color:var(--purple);}
+  .vs .sub{font-size:12px;color:var(--mute);margin:0;}
+  .vs .slider{
+    margin:18px 0 0;height:210px;border-radius:20px;
+    position:relative;overflow:hidden;display:flex;
+    border:1px solid var(--line);
+  }
+  .vs .side{flex:1;padding:18px;display:flex;flex-direction:column;justify-content:space-between;}
+  .vs .side.us{background:var(--purple);color:#fff;}
+  .vs .side.us .label{font-size:12px;opacity:.8;}
+  .vs .side.us .stat{font-size:54px;}
+  .vs .side.us .stat sub{font-size:10px;letter-spacing:.16em;opacity:.85;}
+  .vs .side.us .stat + .stat{font-size:36px;opacity:1;margin-top:14px;}
+  .vs .side.us .stat + .stat sub{font-size:10px;letter-spacing:.16em;opacity:.85;}
+  .vs .side.them{background:var(--bg);color:var(--ink);opacity:.45;}
+  .vs .side.them .label{font-size:11px;color:var(--ink);}
+  .vs .side.them .stat{font-size:28px;}
+  .vs .side.them .stat sub{font-size:8px;}
+  .vs .side .label{font-family:'Archivo Black';font-size:14px;letter-spacing:.04em;text-transform:uppercase;}
+  .vs .side.them .label{color:var(--ink);}
+  .vs .side .stat{font-family:'Archivo Black';font-size:42px;line-height:.85;letter-spacing:-.02em;}
+  .vs .side .stat sub{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.14em;color:inherit;opacity:.75;display:block;margin-top:6px;}
+  .vs .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--ink);}
+  .vs .handle::before{
+    content:'⇆';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:'Archivo Black';font-size:14px;
+  }
+  .vs .legend{display:flex;justify-content:space-between;padding:14px 0 0;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase;}
+
+  /* === INGREDIENTS — SOLID BLUE (freshness) === */
+  .ingr{padding:54px 22px 60px;background:var(--blue);color:var(--ink);}
+  .ingr .kicker{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.2em;color:var(--ink);text-transform:uppercase;opacity:.7;}
+  .ingr h3{font-family:'Archivo Black';font-size:38px;line-height:.92;margin:8px 0 18px;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);}
+  .ingr .card{background:var(--bg);border-radius:20px;padding:18px 18px 8px;}
+  .ingr .row{padding:11px 0;border-top:1px solid var(--line);}
+  .ingr .row:first-child{border-top:none;}
+  .ingr .row .top{display:flex;justify-content:space-between;align-items:baseline;}
+  .ingr .row .name{font-weight:700;font-size:14px;color:var(--ink);}
+  .ingr .row .pct{font-family:'Archivo Black';font-size:14px;color:var(--ink);}
+  .ingr .row .bar{height:6px;background:var(--hair);border-radius:3px;margin-top:6px;overflow:hidden;}
+  .ingr .row .bar i{display:block;height:100%;background:var(--blue);border-radius:3px;}
+  .ingr .row.no{opacity:.45;}
+  .ingr .row.no .name{text-decoration:line-through;}
+
+  /* === LIFESTYLE — light blue tint (calm, freshness) === */
+  .lifestyle{
+    background:var(--blue-tint);padding:54px 22px 50px;
+  }
+  .lifestyle .kicker{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);}
+  .lifestyle h3{font-family:'Archivo Black';font-size:38px;line-height:.92;letter-spacing:-.025em;margin:10px 0 0;text-transform:uppercase;color:var(--ink);}
+  .lifestyle h3 em{font-style:normal;color:var(--purple);}
+  .lifestyle .moments{margin-top:22px;display:flex;flex-direction:column;gap:12px;}
+  .lifestyle .mo{
+    background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:16px;
+    display:flex;gap:14px;align-items:center;
+  }
+  .lifestyle .mo .ph{
+    flex:0 0 80px;height:80px;border-radius:14px;background:var(--blue-tint);
+    display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-size:9px;color:var(--mute);
+    border:1px solid var(--line);
+  }
+  .lifestyle .mo .t{font-family:'Archivo Black';font-size:18px;line-height:1;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);}
+  .lifestyle .mo .d{font-size:12px;line-height:1.4;color:var(--mute);margin-top:6px;}
+  .lifestyle .pull{
+    margin-top:30px;font-family:'Archivo Black';font-size:24px;line-height:1;
+    text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);
+    border-left:5px solid var(--purple);padding:6px 0 6px 14px;
+  }
+
+  /* INTERACTIVE NUTRITION — white */
+  .nut{padding:54px 22px 36px;background:var(--bg);}
+  .nut .kicker{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.2em;color:var(--orange);text-transform:uppercase;}
+  .nut h3{font-family:'Archivo Black';font-size:32px;line-height:.92;margin:8px 0 14px;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);}
+  .nut h3 em{font-style:normal;color:var(--orange);}
+  .nut .toggle{display:flex;gap:6px;margin-bottom:18px;background:var(--orange-tint);padding:5px;border-radius:999px;}
+  .nut .toggle div{flex:1;text-align:center;padding:10px;font-size:11px;font-weight:700;border-radius:999px;cursor:pointer;font-family:'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;color:var(--ink);}
+  .nut .toggle div.on{background:var(--orange);color:#fff;}
+  .nut .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .nut .cell{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);}
+  .nut .cell.acc{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .nut .cell .v{font-family:'Archivo Black';font-size:32px;line-height:.85;letter-spacing:-.02em;color:var(--ink);}
+  .nut .cell.acc .v{color:#fff;}
+  .nut .cell .l{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;color:var(--mute);}
+  .nut .cell.acc .l{color:rgba(255,255,255,.9);}
+  .nut .cell .pct-bar{height:4px;background:var(--hair);border-radius:2px;margin-top:10px;overflow:hidden;}
+  .nut .cell .pct-bar i{display:block;height:100%;background:var(--ink);}
+  .nut .cell.acc .pct-bar{background:rgba(255,255,255,.25);}
+  .nut .cell.acc .pct-bar i{background:#fff;}
+  .nut .foot{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase;margin-top:14px;text-align:right;}
+
+  /* === VARIANTS — white section, each card a solid color === */
+  .variants{
+    background:var(--bg);padding:42px 22px 40px;
+  }
+  .variants .kicker{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.2em;color:var(--orange);text-transform:uppercase;}
+  .variants h3{font-family:'Archivo Black';font-size:32px;line-height:.92;margin:8px 0 18px;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);}
+  .variants h3 em{font-style:normal;color:var(--orange);}
+  .variants .rail{display:flex;gap:12px;overflow-x:auto;margin:0 -22px;padding:0 22px 8px;}
+  .variants .v{
+    flex:0 0 200px;border-radius:22px;padding:14px;
+    display:flex;flex-direction:column;gap:10px;color:#fff;
+  }
+  .variants .v.blue{background:var(--blue);}
+  .variants .v.orange{background:var(--orange);}
+  .variants .v.purple{background:var(--purple);}
+  .variants .v .pic{
+    height:170px;border-radius:14px;background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;position:relative;
+  }
+  .variants .v .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .variants .v .nm{font-family:'Archivo Black';font-size:16px;text-transform:uppercase;letter-spacing:-.01em;color:#fff;}
+  .variants .v .heat{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.85);}
+  .variants .v .pricepill{font-family:'Archivo Black';font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:var(--ink);padding:9px 14px;border-radius:999px;align-self:flex-start;cursor:pointer;border:none;}
+
+  /* REVIEWS — white */
+  .reviews{padding:42px 22px 36px;background:var(--bg);}
+  .reviews .head{display:flex;align-items:flex-end;justify-content:space-between;}
+  .reviews h3{font-family:'Archivo Black';font-size:32px;line-height:.92;margin:0;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);}
+  .reviews h3 em{font-style:normal;color:var(--orange);}
+  .reviews .meta{text-align:right;font-size:11px;color:var(--mute);}
+  .reviews .meta .big{font-family:'Archivo Black';font-size:26px;color:var(--ink);display:block;line-height:1;}
+  .reviews .stars-row{color:var(--orange);font-family:'Archivo Black';font-size:14px;letter-spacing:.04em;}
+  .reviews .bars{margin-top:14px;}
+  .reviews .bars .br{display:grid;grid-template-columns:14px 1fr 32px;gap:8px;align-items:center;font-family:'JetBrains Mono';font-size:10px;color:var(--mute);padding:3px 0;}
+  .reviews .bars .br .b{height:6px;background:var(--hair);border-radius:3px;overflow:hidden;}
+  .reviews .bars .br .b i{display:block;height:100%;background:var(--orange);}
+  .reviews .cards{display:flex;gap:10px;margin-top:18px;overflow-x:auto;padding-bottom:4px;margin-right:-22px;padding-right:22px;}
+  .reviews .card{
+    flex:0 0 240px;border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--bg);
+  }
+  .reviews .card .stars{color:var(--orange);font-family:'Archivo Black';font-size:13px;letter-spacing:.04em;}
+  .reviews .card .ti{font-family:'Archivo Black';font-size:14px;margin:6px 0 4px;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);}
+  .reviews .card .q{font-size:12px;line-height:1.45;color:var(--ink-2);}
+  .reviews .card .au{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:12px;display:flex;justify-content:space-between;}
+  .reviews .card .au .v{color:var(--orange);}
+
+  /* UGC — light purple tint */
+  .ugc{padding:42px 22px 40px;background:var(--purple-tint);}
+  .ugc h3{font-family:'Archivo Black';font-size:30px;line-height:.92;margin:0 0 14px;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);}
+  .ugc h3 em{font-style:normal;color:var(--purple);}
+  .ugc .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}
+  .ugc .cell{
+    aspect-ratio:1;border-radius:10px;background:var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono';font-size:9px;color:var(--mute);position:relative;
+    border:1px solid var(--line);
+  }
+  .ugc .cell.video::after{content:'▶';position:absolute;top:8px;right:8px;width:20px;height:20px;background:var(--purple);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;}
+  .ugc .tag{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.14em;color:var(--purple);text-transform:uppercase;margin-top:14px;text-align:center;}
+
+  /* FAQ */
+  .faq{padding:42px 22px 30px;background:var(--bg);}
+  .faq h3{font-family:'Archivo Black';font-size:30px;line-height:.92;margin:0 0 12px;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);}
+  .faq h3 em{font-style:normal;color:var(--purple);}
+  .faq .q{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--line);font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);}
+  .faq .q:last-of-type{border-bottom:1px solid var(--line);}
+  .faq .q .plus{font-family:'Archivo Black';font-size:18px;color:var(--orange);}
+  .faq .a{padding:0 0 16px;font-size:13px;color:var(--mute);line-height:1.55;border-bottom:1px solid var(--line);}
+
+  /* === CLOSING CTA — SOLID ORANGE (urgency / action) === */
+  .closer{
+    background:var(--orange);color:#fff;padding:54px 22px 60px;
+  }
+  .closer .kicker{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:.85;}
+  .closer h3{font-family:'Archivo Black';font-size:38px;line-height:.92;letter-spacing:-.025em;margin:10px 0 18px;text-transform:uppercase;color:#fff;}
+  /* In an orange section, CTA is white per spec */
+  .closer .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    background:#fff;color:var(--orange);border:none;border-radius:14px;
+    padding:18px;font-family:'Archivo Black';font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+    width:100%;cursor:pointer;
+  }
+  .closer .btn span{background:var(--orange-tint);color:var(--orange);font-size:11px;padding:3px 7px;border-radius:6px;}
+  .closer .small{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-align:center;margin-top:14px;color:#fff;opacity:.85;}
+
+  /* STICKY ATC */
+  .atc{
+    position:absolute;left:0;right:0;bottom:0;
+    background:var(--bg);border-top:1px solid var(--line);
+    padding:12px 14px;display:flex;align-items:center;gap:10px;z-index:9;
+  }
+  .atc .pinfo{flex:0 0 auto;}
+  .atc .pinfo .now{font-family:'Archivo Black';font-size:20px;line-height:1;letter-spacing:-.02em;color:var(--ink);}
+  .atc .pinfo .was{font-family:'JetBrains Mono';font-size:10px;color:var(--mute);text-decoration:line-through;}
+  .atc .btn{
+    flex:1;background:var(--orange);color:#fff;border:none;border-radius:14px;
+    padding:14px;font-family:'Archivo Black';font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+    display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  }
+  .atc .btn:hover{background:var(--orange-deep);}
+  .atc .btn span{background:rgba(255,255,255,.2);font-size:11px;padding:3px 7px;border-radius:6px;}
+
+  /* hint */
+  .hint{position:fixed;top:14px;left:14px;background:#fff;color:var(--ink);padding:8px 12px;border-radius:8px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;z-index:20;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.06);}
+  .hint b{color:var(--orange);}
+
+  /* === NAV DRAWER === */
+  .menu-btn{
+    width:32px;height:32px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    cursor:pointer;background:transparent;padding:0;border:none;
+  }
+  .menu-btn span{display:block;width:18px;height:2px;background:#fff;border-radius:1px;}
+  .cart-btn{
+    width:32px;height:32px;border:1.5px solid #fff;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;background:transparent;padding:0;color:#fff;font-size:14px;
+    position:relative;
+  }
+  .cart-btn .count{
+    position:absolute;top:-4px;right:-4px;
+    background:#fff;color:var(--orange);
+    font-family:'Archivo Black';font-size:9px;
+    min-width:16px;height:16px;border-radius:999px;
+    display:flex;align-items:center;justify-content:center;
+    padding:0 4px;
+  }
+  .scrim{
+    position:absolute;inset:0;background:rgba(17,17,17,.55);opacity:0;pointer-events:none;
+    transition:opacity .28s ease;z-index:60;
+  }
+  .scrim.open{opacity:1;pointer-events:auto;}
+  .drawer{
+    position:absolute;top:0;right:0;bottom:0;width:84%;max-width:340px;
+    background:#fff;z-index:61;transform:translateX(105%);
+    transition:transform .32s cubic-bezier(.2,.8,.2,1);
+    display:flex;flex-direction:column;
+    box-shadow:-12px 0 30px rgba(17,17,17,.18);
+    overflow:hidden;
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer .promo{
+    background:var(--orange);color:#fff;padding:10px 16px;
+    font-family:'JetBrains Mono';font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .drawer .promo b{font-family:'Archivo Black';letter-spacing:.04em;}
+  .drawer .dhead{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 22px;border-bottom:1px solid var(--line);
+  }
+  .drawer .dhead .lg{font-family:'Archivo Black';font-size:18px;letter-spacing:.04em;color:var(--ink);}
+  .drawer .close{
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--ink);cursor:pointer;
+  }
+  .drawer nav{flex:1;overflow-y:auto;padding:8px 0;}
+  .drawer nav a{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 22px;color:var(--ink);text-decoration:none;
+    font-family:'Archivo Black';font-size:18px;text-transform:uppercase;letter-spacing:-.01em;
+    border-bottom:1px solid var(--hair);
+    transition:background .15s, color .15s, padding .2s;
+  }
+  .drawer nav a:hover{background:var(--orange-tint);color:var(--orange);padding-left:28px;}
+  .drawer nav a .arr{font-family:'JetBrains Mono';font-size:14px;color:var(--mute);font-weight:400;}
+  .drawer nav a:hover .arr{color:var(--orange);}
+  .drawer nav a .badge-n{
+    background:var(--orange);color:#fff;font-family:'JetBrains Mono';font-size:9px;
+    padding:3px 7px;border-radius:999px;letter-spacing:.06em;margin-left:8px;
+  }
+  .drawer .dfoot{
+    padding:18px 22px 22px;border-top:1px solid var(--line);background:var(--bg);
+  }
+  .drawer .dfoot .lbl{
+    font-family:'JetBrains Mono';font-size:9px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase;margin-bottom:10px;
+  }
+  .drawer .social{display:flex;gap:8px;}
+  .drawer .social a{
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Archivo Black';font-size:11px;color:var(--ink);text-decoration:none;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .drawer .social a:hover{background:var(--orange);color:#fff;border-color:var(--orange);}
+    /* lifestyle-mo-dark */
+  .lifestyle .mo{
+    background:#0e0e10;border-color:#0e0e10;color:#fff;
+    padding:0;overflow:hidden;align-items:stretch;gap:0;
+  }
+  .lifestyle .mo .ph{
+    flex:0 0 130px;width:130px;height:auto;align-self:stretch;
+    border:0;border-radius:0;background:#0e0e10;
+  }
+  .lifestyle .mo .ph img{width:100%;height:100%;object-fit:cover;display:block;}
+  .lifestyle .mo > div:not(.ph){padding:18px 18px 18px 16px;align-self:center;}
+  .lifestyle .mo .t{color:#fff;}
+  .lifestyle .mo .d{color:rgba(255,255,255,.72);}
+  /* view-transitions */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root){
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(.2,.8,.2,1);
+  }
+  /* Cross-fade the page background; morph the named elements */
+  ::view-transition-group(hero-image){ animation-duration: 520ms; }
+  ::view-transition-group(hero-title){ animation-duration: 460ms; }
+  ::view-transition-group(hero-crumb){ animation-duration: 360ms; }
+
+  .hero .pic .product{ view-transition-name: hero-image; }
+  .hero h1{ view-transition-name: hero-title; }
+  .hero .crumb{ view-transition-name: hero-crumb; }
+
+  /* ===== DESKTOP ===== */
+  @media (min-width:900px){
+    body{background:#fff;}
+    .pdp{max-width:none;width:100%;}
+    .scroll{padding-bottom:0;}
+
+    /* desktop typography + spacing scale */
+    .marq{font-size:14px;padding:14px 0;}
+    .why{padding-top:84px;padding-bottom:96px;}
+    .why h2{font-size:60px;}
+    .why p{font-size:17px;line-height:1.6;max-width:640px;}
+    .stats{margin-top:0;transform:translateY(-40px);}
+    .vs{padding-top:64px;padding-bottom:64px;}
+    .vs .slider{max-width:760px;margin-left:auto;margin-right:auto;height:260px;}
+    .vs .legend{max-width:760px;margin-left:auto;margin-right:auto;}
+    .ingr{padding-top:80px;padding-bottom:88px;}
+    .ingr h3{font-size:48px;}
+    .ingr .card{max-width:760px;margin-left:auto;margin-right:auto;padding:26px 28px 14px;}
+    .ingr .row .name,.ingr .row .pct{font-size:16px;}
+    .lifestyle{padding-top:80px;padding-bottom:84px;}
+    .lifestyle h3{font-size:48px;}
+    .nut{padding-top:80px;padding-bottom:84px;}
+    .nut h3{font-size:48px;}
+    .nut .toggle,.nut .grid,.nut .foot{max-width:760px;margin-left:auto;margin-right:auto;}
+    .nut .grid{grid-template-columns:repeat(3,1fr);}
+    .variants{padding-top:80px;padding-bottom:84px;}
+    .variants h3{font-size:48px;}
+    .reviews{padding-top:80px;padding-bottom:84px;}
+    .reviews h2,.reviews h3{font-size:46px;}
+    .ugc{padding-top:64px;padding-bottom:84px;}
+    .ugc h3{font-size:44px;}
+    .faq{padding-top:72px;padding-bottom:84px;}
+    .faq h3{font-size:46px;}
+    .faq .q{font-size:18px;}
+    .closer{padding-top:84px;padding-bottom:100px;text-align:center;}
+    .closer h3{font-size:58px;}
+    .closer .btn{max-width:440px;margin-left:auto;margin-right:auto;}
+    .closer .small{margin-left:auto;margin-right:auto;}
+
+    /* TOP FOLD: image left, copy right */
+    .hero{
+      display:grid;grid-template-columns:1fr 1fr;column-gap:56px;
+      max-width:1320px;margin:0 auto;padding:36px 56px 64px;align-items:center;
+    }
+    .hero .head{grid-column:1 / -1;}
+    .hero .pic{grid-column:1;grid-row:2 / span 4;height:560px;margin-top:0;}
+    .hero .crumb{grid-column:2;grid-row:2;align-self:end;margin-top:0;}
+    .hero h1{grid-column:2;grid-row:3;font-size:68px;}
+    .hero .lede{grid-column:2;grid-row:4;font-size:17px;max-width:460px;}
+    .hero .stars{grid-column:2;grid-row:5;align-self:start;}
+
+    /* purchase band — centered */
+    .flavors,.price-blk{max-width:1000px;margin-left:auto;margin-right:auto;width:100%;}
+    .delivery{max-width:1000px;margin-left:auto;margin-right:auto;}
+
+    /* full-bleed colored bands: center their content in a column */
+    .why,.vs,.ingr,.lifestyle,.nut,.variants,.reviews,.ugc,.faq,.closer{
+      padding-left:max(56px,calc((100% - 1200px)/2));
+      padding-right:max(56px,calc((100% - 1200px)/2));
+    }
+
+    /* stats 4-up */
+    .stats{grid-template-columns:repeat(4,1fr);max-width:1200px;margin-left:auto;margin-right:auto;}
+
+    /* lifestyle 3-up, image on top */
+    .lifestyle .moments{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+    .lifestyle .mo{flex-direction:column;}
+    .lifestyle .mo .ph{flex:none;width:auto;height:190px;}
+
+    /* variant + review rails become 3-up grids */
+    .variants .rail{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0;}
+    .variants .rail .v{flex:none;}
+    .reviews .cards{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin-right:0;padding-right:0;}
+    .reviews .cards .card{flex:none;}
+
+    /* UGC slightly larger gap */
+    .ugc .grid{gap:10px;}
+
+    /* sticky ATC -> centered wide band */
+    .atc{max-width:none;width:100%;left:0;transform:none;
+      padding-left:max(56px,calc((100% - 1200px)/2));
+      padding-right:max(56px,calc((100% - 1200px)/2));}
+  }
+/* logo-img-fix */ .logo::after{display:none !important;}
+</style>
+
+<style id="pm-baked">.nav .in,.m-nav{background:#fff !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;box-shadow:0 6px 20px rgba(26,23,20,.10) !important;}.nav{background:transparent !important;box-shadow:none !important;}:root,body{--ink:#AF272F !important;--ink-2:#AF272F !important;--mute:#C97B80 !important;--hair:#F1DADC !important;--paper:#FFFFFF !important;--bg:#FFFFFF !important;--accent:#AF272F !important;--accent-deep:#8E1F26 !important;}body{background:#fff !important;}.announce,.m-announce{background:#fff !important;color:#AF272F !important;border-bottom:1px solid #F1DADC !important;margin:0 !important;}.announce b,.m-announce b{color:#AF272F !important;}.game{background:linear-gradient(135deg,#8E1F26 0%,#AF272F 45%,#C9332B 100%) !important;}.game-dots{background-image:radial-gradient(rgba(142,31,38,.5) 2px,transparent 2.5px) !important;}.footer::before{background:linear-gradient(120deg,#AF272F,#8E1F26,#C9332B,#AF272F) !important;background-size:300% 300% !important;}.occ-expand::before{background:linear-gradient(180deg,rgba(142,31,38,.34) 0%,rgba(142,31,38,.52) 28%,rgba(142,31,38,.86) 66%,rgba(142,31,38,.96) 100%) !important;}.occ-tile.active::after{background:linear-gradient(180deg,rgba(142,31,38,0) 40%,rgba(142,31,38,.55) 100%) !important;}.announce,.m-announce{background:#AF272F !important;color:#fff !important;border-bottom:0 !important;}.announce b,.m-announce b{color:#fff !important;}</style>
+</head>
+<body style="">
+
+<div class="stage">
+  <div class="pdp">
+    <div class="scroll">
+
+      <!-- HERO — white base -->
+      <div class="hero">
+        <div class="head">
+          <div class="logo"><img src="../assets/logo-promunch.png" alt="Promunch" style="height:26px;width:auto;display:block;"></div>
+          <div class="ic">
+            <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L22 7H6"></path><circle cx="9" cy="21" r="1"></circle><circle cx="18" cy="21" r="1"></circle></svg>
+              <span class="count">2</span>
+            </button>
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+        <div class="crumb">SNACKS · PROTEIN NAMKEEN · ASSORTED</div>
+        <div class="pic">
+          <img class="product" src="../assets/himalayan-rock-salt.jpg" alt="Promunch Himalayan Rock Salt edamame beans on a kitchen counter">
+          <div class="badge">★ INDIA'S 1ST</div>
+          <div class="corner-tag" style="color: rgb(56, 146, 214); border-color: rgb(56, 146, 214)">46g PROTEIN</div>
+          <div class="swatches"><span></span><span></span><span class="on"></span></div>
+        </div>
+        <h1>Himalayan<br>Rock Salt.<br><em>Edamame.</em></h1>
+        <p class="lede">Pure. Clean. Mineral-bright. <b>46g protein</b> per pack. Roasted in olive oil, never fried.</p>
+        <div class="stars">
+          <span class="s">★★★★★</span>
+          <span><b>4.8</b> · 2,431 munchers</span>
+        </div>
+      </div>
+
+      <!-- FLAVOR PICKER -->
+      <div class="flavors">
+        <div class="lbl">★ Choose your flavour</div>
+        <div class="row">
+          <a href="Promunch PDP v7.html" class="chip">Masala Mania</a>
+          <a href="Promunch PDP Indori Chatka.html" class="chip">Indori Chatka</a>
+          <div class="chip on">Himalayan Rock Salt</div>
+        </div>
+      </div>
+
+      <!-- PRICE -->
+      <div class="price-blk">
+        <div class="opts">
+          <div class="opt">
+            <div class="t">One‑time</div>
+            <div class="p">₹600</div>
+            <div class="s">₹120 / pack</div>
+          </div>
+          <div class="opt on">
+            <div class="save">SAVE 15%</div>
+            <div class="t">Subscribe monthly</div>
+            <div class="p">₹510<span class="strike">₹600</span></div>
+            <div class="s">Skip or cancel anytime</div>
+          </div>
+        </div>
+        <div class="qty">
+          <div class="stepper"><button>−</button><b>1</b><button>+</button></div>
+          <div class="deliver">Delivery by<br><b>Tue, May 12</b></div>
+        </div>
+      </div>
+
+      <!-- DELIVERY -->
+      <div class="delivery">
+        <div><div class="ic">⚡</div><div class="v">2‑Day</div><div class="l">Free shipping</div></div>
+        <div><div class="ic">↺</div><div class="v">Easy</div><div class="l">15‑day returns</div></div>
+        <div><div class="ic">✓</div><div class="v">FSSAI</div><div class="l">Certified</div></div>
+      </div>
+
+      <!-- MARQUEE — orange strip -->
+      <div class="marq">
+        <span>
+          14G PROTEIN <i>✦</i> NO PALM OIL <i>✦</i> NO MAIDA <i>✦</i> 100 KCAL <i>✦</i> BAKED NOT FRIED <i>✦</i> INDIA'S 1ST PROTEIN NAMKEEN <i>✦</i>
+          14G PROTEIN <i>✦</i> NO PALM OIL <i>✦</i> NO MAIDA <i>✦</i> 100 KCAL <i>✦</i> BAKED NOT FRIED <i>✦</i> INDIA'S 1ST PROTEIN NAMKEEN <i>✦</i>
+        </span>
+      </div>
+
+      <!-- WHY PROMUNCH — purple brand story -->
+      <div class="why" style="background-color: rgb(87, 84, 236)">
+        <div class="kicker">★ WHY PROMUNCH</div>
+        <h2>Stop <span class="strike">killing</span><br>your cravings.<br>Start feeding them.</h2>
+        <p>For thirty years, namkeen has been quietly betraying you — palm oil, maida, sugar dressed up as crunch. We rebuilt it from scratch with the protein your dadi wishes you'd eat and the flavor she'd actually approve of.</p>
+      </div>
+
+      <!-- STATS — lifted white card over purple -->
+      <div class="stats">
+        <div><div class="num purple">14g</div><div class="lbl">Protein per pack</div></div>
+        <div><div class="num purple">100</div><div class="lbl">Kcal per serve</div></div>
+        <div><div class="num purple">0</div><div class="lbl">Palm oil. ever.</div></div>
+        <div><div class="num purple">3</div><div class="lbl">Desi flavors</div></div>
+      </div>
+
+      <!-- VS -->
+      <div class="vs">
+        <div class="slider">
+          <div class="side us" style="font-size: 4px">
+            <div class="label">PROMUNCH</div>
+            <div>
+              <div class="stat" style="font-size: 44px">14g<sub style="font-size: 21px">PROTEIN</sub></div>
+              <div class="stat" style="margin-top:10px;">100<sub>KCAL</sub></div>
+            </div>
+          </div>
+          <div class="side them">
+            <div class="label">"Regular" namkeen</div>
+            <div>
+              <div class="stat">2g<sub>PROTEIN</sub></div>
+              <div class="stat" style="margin-top:10px;">170<sub>KCAL</sub></div>
+            </div>
+          </div>
+          <div class="handle"></div>
+        </div>
+        <div class="legend">
+          <span>← MORE PROTEIN</span>
+          <span>MORE OF NOTHING →</span>
+        </div>
+      </div>
+
+      <!-- INGREDIENTS — solid blue (freshness) -->
+      <div class="ingr" style="background-color: rgb(74, 166, 230)">
+        <div class="kicker" style="font-weight: 700; opacity: 2; color: rgb(255, 255, 255)">★ WHAT'S ACTUALLY IN THE JAR</div>
+        <h3 style="color: rgb(255, 255, 255)">The honest label.</h3>
+        <div class="card">
+          <div class="row"><div class="top"><span class="name">Soy crispies</span><span class="pct">42%</span></div><div class="bar"><i style="width:42%;"></i></div></div>
+          <div class="row"><div class="top"><span class="name">Roasted chickpea</span><span class="pct">28%</span></div><div class="bar"><i style="width:28%;"></i></div></div>
+          <div class="row"><div class="top"><span class="name">Whey protein isolate</span><span class="pct">15%</span></div><div class="bar"><i style="width:15%;"></i></div></div>
+          <div class="row"><div class="top"><span class="name">Indian masala blend</span><span class="pct">12%</span></div><div class="bar"><i style="width:12%;"></i></div></div>
+          <div class="row"><div class="top"><span class="name">Sunflower oil + sea salt</span><span class="pct">3%</span></div><div class="bar"><i style="width:3%;"></i></div></div>
+          <div class="row no"><div class="top"><span class="name">Palm oil</span><span class="pct">none</span></div><div class="bar"></div></div>
+          <div class="row no"><div class="top"><span class="name">Maida</span><span class="pct">none</span></div><div class="bar"></div></div>
+        </div>
+      </div>
+
+      <!-- LIFESTYLE — light blue calm -->
+      <div class="lifestyle" style="background-color: rgb(252, 252, 252)">
+        <div class="kicker">★ LIFESTYLE</div>
+        <h3>Built for <em>every</em> kind of hunger.</h3>
+        <div class="moments">
+          <div class="mo">
+            <div class="ph"><img src="../assets/desk-3pm.jpg" alt="Bowl of edamame next to a laptop on a sunlit desk" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <div>
+              <div class="t">3pm at the desk</div>
+              <div class="d">When you need crunch but a third coffee will end you.</div>
+            </div>
+          </div>
+          <div class="mo">
+            <div class="ph"><img src="../assets/post-gym.jpg" alt="Promunch pack on a gym bench beside a shaker and towel" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <div>
+              <div class="t">Post‑gym</div>
+              <div class="d">More protein than your shake. Tastes like food, not chalk.</div>
+            </div>
+          </div>
+          <div class="mo">
+            <div class="ph"><img src="../assets/couch-11pm.jpg" alt="Promunch pack and bowl on a couch ottoman with a TV glow in the background" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <div>
+              <div class="t">11pm. Couch. Netflix.</div>
+              <div class="d">Eat the whole pack. We literally don't care.</div>
+            </div>
+          </div>
+        </div>
+        <div class="pull">"We didn't reinvent namkeen. We just stopped lying about it."</div>
+      </div>
+
+      <!-- NUTRITION -->
+      <div class="nut">
+        <div class="kicker">★ HOW MUCH CAN YOU PUT AWAY</div>
+        <h3>Snack <em>math.</em></h3>
+        <div class="toggle">
+          <div>1 handful</div>
+          <div class="on">1 serve · 30g</div>
+          <div>Whole pack</div>
+        </div>
+        <div class="grid">
+          <div class="cell acc"><div class="v">14g</div><div class="l">Protein · 28% DV</div><div class="pct-bar"><i style="width:28%;"></i></div></div>
+          <div class="cell"><div class="v">100</div><div class="l">Kcal · 5% DV</div><div class="pct-bar"><i style="width:5%;"></i></div></div>
+          <div class="cell"><div class="v">3g</div><div class="l">Fiber · 12% DV</div><div class="pct-bar"><i style="width:12%;"></i></div></div>
+          <div class="cell"><div class="v">2g</div><div class="l">Sugar · 4% DV</div><div class="pct-bar"><i style="width:4%;"></i></div></div>
+          <div class="cell"><div class="v">4g</div><div class="l">Fat · 6% DV</div><div class="pct-bar"><i style="width:6%;"></i></div></div>
+          <div class="cell"><div class="v">350mg</div><div class="l">Sodium · 15% DV</div><div class="pct-bar"><i style="width:15%;"></i></div></div>
+        </div>
+        <div class="foot">% Daily Value · 2000 kcal diet</div>
+      </div>
+
+      <!-- VARIANTS — white section, solid color cards -->
+      <div class="variants">
+        <div class="kicker">★ THE ROSTER</div>
+        <h3>Pick your <em>flavor.</em></h3>
+        <div class="rail">
+          <a href="Promunch PDP v7.html" class="v orange" style="text-decoration:none;">
+            <div class="pic"><img src="../assets/masala-mania.jpg" alt="Masala Mania edamame"></div>
+            <div class="nm">Masala Mania</div>
+            <div class="heat">42g PROTEIN</div>
+            <button class="pricepill">View flavor</button>
+          </a>
+          <a href="Promunch PDP Indori Chatka.html" class="v purple" style="background-color: #AF272F;text-decoration:none;">
+            <div class="pic"><img src="../assets/indori-chatka.jpg" alt="Indori Chatka edamame"></div>
+            <div class="nm">Indori Chatka</div>
+            <div class="heat">40g PROTEIN</div>
+            <button class="pricepill">View flavor</button>
+          </a>
+          <div class="v blue" style="background-color: #AF272F">
+            <div class="pic"><img src="../assets/himalayan-rock-salt.jpg" alt="Himalayan Rock Salt edamame"></div>
+            <div class="nm">Himalayan Rock Salt</div>
+            <div class="heat">46g PROTEIN</div>
+            <button class="pricepill">Add to cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div class="reviews">
+        <div class="head">
+          <h3>Real <em>crunch.</em><br>Real reviews.</h3>
+          <div class="meta">
+            <div class="stars-row">★★★★★</div>
+            <span class="big">4.8</span>
+            <span>2,431 munchers</span>
+          </div>
+        </div>
+        <div class="bars">
+          <div class="br"><span>5</span><div class="b"><i style="width:82%"></i></div><span>82%</span></div>
+          <div class="br"><span>4</span><div class="b"><i style="width:12%"></i></div><span>12%</span></div>
+          <div class="br"><span>3</span><div class="b"><i style="width:4%"></i></div><span>4%</span></div>
+          <div class="br"><span>2</span><div class="b"><i style="width:1%"></i></div><span>1%</span></div>
+          <div class="br"><span>1</span><div class="b"><i style="width:1%"></i></div><span>1%</span></div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <div class="ti">Midnight snack saved.</div>
+            <div class="q">"Finally a snack I can eat at 11pm without guilt-spiraling. Tastes better than Kurkure, swear to god."</div>
+            <div class="au"><span>ANANYA R · MUMBAI</span><span class="v">VERIFIED</span></div>
+          </div>
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <div class="ti">Replaced my Lay's habit.</div>
+            <div class="q">"4pm chai used to be Lay's territory. Now it's Promunch. 14g protein at 100 cals? Absolute unit."</div>
+            <div class="au"><span>ARJUN K · BENGALURU</span><span class="v">VERIFIED</span></div>
+          </div>
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <div class="ti">Gym bag essential.</div>
+            <div class="q">"Crunch hits harder than any protein bar. The Masala Mania is unhinged in the best way."</div>
+            <div class="au"><span>NEHA S · DELHI</span><span class="v">VERIFIED</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UGC — light purple tint -->
+      <div class="ugc">
+        <h3>Tag <em>#promunch</em></h3>
+        <div class="grid">
+          <div class="cell video">[ reel ]</div>
+          <div class="cell">[ photo ]</div>
+          <div class="cell video">[ reel ]</div>
+          <div class="cell">[ photo ]</div>
+          <div class="cell">[ photo ]</div>
+          <div class="cell video">[ reel ]</div>
+        </div>
+        <div class="tag">★ 12,400+ POSTS THIS MONTH</div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq">
+        <h3>Quick <em>answers.</em></h3>
+        <div class="q"><span>How is it actually 14g protein?</span><span class="plus">+</span></div>
+        <div class="a">A blend of soy crispies, roasted chickpea, and whey isolate. Same protein as 2 eggs — without tasting like a protein shake.</div>
+        <div class="q"><span>Is it really baked, not fried?</span><span class="plus">+</span></div>
+        <div class="q"><span>How long does it stay fresh?</span><span class="plus">+</span></div>
+        <div class="q"><span>Can I skip a subscription month?</span><span class="plus">+</span></div>
+        <div class="q"><span>Where is it manufactured?</span><span class="plus">+</span></div>
+      </div>
+
+      <!-- CLOSER — solid orange urgency -->
+      <div class="closer">
+        <div class="kicker">★ ONE LAST THING</div>
+        <h3>Your 4pm just got better.</h3>
+        <button class="btn">Add to cart · ₹510 <span>SAVE 15%</span></button>
+        <div class="small">FREE SHIPPING · 15‑DAY RETURNS · CANCEL ANYTIME</div>
+      </div>
+
+    </div>
+
+    <!-- NAV DRAWER -->
+    <div class="scrim" id="navScrim"></div>
+    <aside class="drawer" id="navDrawer" aria-hidden="true">
+      <div class="promo"><span>₹50 OFF YOUR FIRST ORDER</span><b>FRESH50</b></div>
+      <div class="dhead">
+        <div class="lg"><img src="../assets/logo-promunch.png" alt="Promunch" style="height:26px;width:auto;display:block;"></div>
+        <button class="close" id="navClose" aria-label="Close menu">✕</button>
+      </div>
+      <nav>
+        <a href="#">Shop <span class="arr">→</span></a>
+        <a href="#">Why Promunch <span class="arr">→</span></a>
+        <a href="#">Reviews <span class="arr">→</span></a>
+        <a href="#">Subscribe <span class="arr">→</span></a>
+        <a href="#">Track order <span class="arr">→</span></a>
+        <a href="#">Support <span class="arr">→</span></a>
+        <a href="#">Account <span class="arr">→</span></a>
+        <a href="#">Cart <span><span class="badge-n">2</span> <span class="arr">→</span></span></a>
+      </nav>
+      <div class="dfoot">
+        <div class="lbl">Follow the crunch</div>
+        <div class="social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="X / Twitter">X</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- STICKY ATC -->
+    <div class="atc">
+      <div class="pinfo">
+        <div class="now">₹510</div>
+        <div class="was">₹600</div>
+      </div>
+      <button class="btn">Add to cart <span>SAVE 15%</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('menuBtn');
+  var close = document.getElementById('navClose');
+  var scrim = document.getElementById('navScrim');
+  var drawer = document.getElementById('navDrawer');
+  function open(){ drawer.classList.add('open'); scrim.classList.add('open'); drawer.setAttribute('aria-hidden','false'); }
+  function shut(){ drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); }
+  if(btn) btn.addEventListener('click', open);
+  if(close) close.addEventListener('click', shut);
+  if(scrim) scrim.addEventListener('click', shut);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') shut(); });
+})();
+</script>
+
+
+
+</body></html>

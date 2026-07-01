@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Promunch · Masala Mania Edamame</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Assistant:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --fdisp:'Archivo Black',sans-serif;
+    --fbody:'Assistant',system-ui,sans-serif;
+    --bg:#FFFFFF;
+    --paper:#FAF7F2;
+    --ink:#1A1714;
+    --ink-2:#4A453F;
+    --mute:#8A8278;
+    --hair:#ECE7DE;
+    --crimson:#AF272F;
+    --crimson-deep:#8E1F26;
+    --crimson-tint:#F7E7E8;
+  }
+  *{box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fbody),system-ui,sans-serif;}
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--crimson);}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 48px;}
+
+  /* ANNOUNCE */
+  .announce{background:#111111;color:#fff;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px;border-bottom:1px solid #111111;}
+  .announce b{color:#fff;font-family:var(--fdisp);letter-spacing:.04em;}
+
+  /* NAV (floating pill, hides on scroll down) */
+  .nav{position:sticky;top:14px;z-index:40;transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .35s;}
+  .nav.hidden{transform:translateY(-150%);opacity:0;pointer-events:none;}
+  .nav .in{max-width:1180px;margin:0 auto;padding:0 16px 0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.85);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--hair);border-radius:20px;box-shadow:0 8px 28px rgba(26,23,20,.1);}
+  .nav .logo{display:inline-flex;align-items:center;}
+  .nav .logo img{height:30px;width:auto;display:block;}
+  .nav .links{display:flex;gap:2px;background:rgba(26,23,20,.05);border-radius:999px;padding:5px;}
+  .nav .links a{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;padding:10px 18px;border-radius:999px;transition:background .2s,color .2s;}
+  .nav .links a:hover,.nav .links a.on{background:var(--crimson);color:#fff;}
+  .nav .cart{position:relative;width:42px;height:42px;border:1.5px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;}
+  .nav .cart:hover{background:var(--ink);color:#fff;}
+  .nav .cart::after{content:'2';position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--crimson);color:#fff;font-family:var(--fdisp);font-size:9px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
+
+  /* HERO / TOP FOLD */
+  .top{padding:44px 0 72px;}
+  .top-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:start;}
+
+  /* gallery */
+  .gallery{position:sticky;top:92px;}
+  .gal-main{position:relative;aspect-ratio:1;border-radius:26px;overflow:hidden;background:var(--crimson);}
+  .gal-main img{width:100%;height:100%;object-fit:cover;}
+  .gal-badge{position:absolute;top:18px;left:18px;background:#fff;color:var(--crimson);font-family:var(--fdisp);font-size:11px;letter-spacing:.06em;padding:8px 14px;border-radius:999px;}
+  .gal-tag{position:absolute;top:18px;right:18px;background:var(--crimson);color:#fff;font-family:var(--fdisp);font-size:11px;letter-spacing:.06em;padding:8px 14px;border-radius:999px;}
+  .gal-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;}
+  .gal-thumbs button{border:2px solid var(--hair);background:var(--paper);border-radius:16px;aspect-ratio:1;overflow:hidden;cursor:pointer;padding:0;transition:border-color .15s;}
+  .gal-thumbs button.on{border-color:var(--crimson);}
+  .gal-thumbs img{width:100%;height:100%;object-fit:cover;}
+
+  /* buy box */
+  .buy .crumb{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);}
+  .buy h1{font-family:var(--fdisp);font-size:56px;line-height:.92;letter-spacing:-.03em;text-transform:uppercase;margin:14px 0 0;color:var(--crimson);}
+  .buy h1 em{font-style:normal;color:var(--ink);}
+  .buy .rate{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--ink-2);}
+  .buy .rate .stars{color:var(--crimson);font-family:var(--fdisp);letter-spacing:.04em;font-size:15px;}
+  .buy .lede{font-size:16px;line-height:1.6;color:var(--ink-2);margin:18px 0 0;}
+  .buy .chips{display:flex;gap:10px;margin:22px 0 0;flex-wrap:wrap;}
+  .buy .chips div{background:var(--crimson-tint);color:var(--crimson-deep);font-family:'JetBrains Mono';font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:9px 13px;border-radius:999px;}
+  .buy .chips div b{font-family:var(--fdisp);}
+
+  .sel-lbl{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:28px 0 12px;}
+  .flavors{display:flex;gap:10px;}
+  .flavors a,.flavors button{flex:1;border:1.5px solid var(--hair);background:#fff;border-radius:14px;padding:12px 8px;cursor:pointer;text-align:center;font-family:var(--fbody);transition:border-color .15s,background .15s;}
+  .flavors .fl-on{border-color:var(--crimson);background:var(--crimson-tint);}
+  .flavors .fn{font-family:var(--fdisp);font-size:13px;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);display:block;}
+  .flavors .fp{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase;margin-top:3px;}
+
+  .plan{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+  .plan .opt{position:relative;border:1.5px solid var(--hair);border-radius:16px;padding:18px 16px;cursor:pointer;transition:border-color .15s,background .15s;}
+  .plan .opt.on{border-color:var(--crimson);background:var(--crimson-tint);}
+  .plan .opt .save{position:absolute;top:-9px;left:16px;background:var(--crimson);color:#fff;font-family:var(--fdisp);font-size:9px;letter-spacing:.06em;padding:4px 9px;border-radius:6px;}
+  .plan .opt .t{font-family:var(--fdisp);font-size:12px;text-transform:uppercase;letter-spacing:.02em;}
+  .plan .opt .p{font-family:var(--fdisp);font-size:24px;margin-top:6px;letter-spacing:-.02em;}
+  .plan .opt .p s{font-family:var(--fbody);font-weight:500;font-size:14px;color:var(--mute);margin-left:6px;}
+  .plan .opt .s{font-size:12px;color:var(--ink-2);margin-top:3px;}
+
+  .buy-row{display:flex;gap:14px;align-items:center;margin-top:22px;}
+  .stepper{display:flex;align-items:center;gap:18px;border:1.5px solid var(--ink);border-radius:14px;padding:14px 18px;}
+  .stepper button{border:0;background:none;font-family:var(--fdisp);font-size:18px;cursor:pointer;color:var(--ink);line-height:1;}
+  .stepper b{font-family:var(--fdisp);font-size:16px;}
+  .atc{flex:1;background:var(--crimson);color:#fff;border:0;border-radius:14px;padding:20px;font-family:var(--fdisp);font-size:15px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s,transform .15s;box-shadow:0 10px 24px rgba(175,39,47,.26);}
+  .atc span{background:rgba(255,255,255,.22);font-size:11px;padding:4px 9px;border-radius:7px;}
+  .atc:hover{background:var(--crimson-deep);transform:translateY(-2px);}
+  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:24px;border:1px solid var(--hair);border-radius:16px;overflow:hidden;}
+  .trust div{padding:16px 10px;text-align:center;border-right:1px solid var(--hair);}
+  .trust div:last-child{border-right:0;}
+  .trust .ic{font-family:var(--fdisp);font-size:15px;color:var(--crimson);}
+  .trust .l{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:5px;}
+  .trust .v{font-size:12px;font-weight:700;margin-top:2px;}
+
+  /* MARQUEE */
+  .marq{background:var(--crimson);color:#fff;padding:14px 0;overflow:hidden;white-space:nowrap;font-family:var(--fdisp);font-size:14px;letter-spacing:.16em;text-transform:uppercase;}
+  .marq span{display:inline-block;animation:scroll 30s linear infinite;}
+  .marq i{font-style:normal;color:#fff;opacity:.55;margin:0 16px;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* SECTION HEAD */
+  .sh{text-align:center;max-width:640px;margin:0 auto;}
+  .sh h2{font-family:var(--fdisp);font-size:clamp(40px,4.6vw,60px);line-height:.95;letter-spacing:-.025em;text-transform:uppercase;margin:12px 0 0;color:var(--crimson);}
+  .sh h2 em{font-style:normal;color:var(--ink);}
+  .sh p{font-size:16px;color:var(--ink-2);margin:14px auto 0;line-height:1.55;}
+
+  /* WHY (crimson band, 2-col + stat tiles) */
+  .why{background:var(--crimson);color:#fff;padding:96px 0;}
+  .why .in{max-width:1280px;margin:0 auto;padding:0 48px;}
+  .why-top{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  .why .kicker{color:#fff;opacity:.8;}
+  .why h2{font-family:var(--fdisp);font-size:60px;line-height:.92;letter-spacing:-.03em;text-transform:uppercase;margin:12px 0 0;}
+  .why h2 .strike{text-decoration:line-through;opacity:.5;}
+  .why p{font-size:18px;line-height:1.65;color:rgba(255,255,255,.9);margin:0;}
+  .why-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;}
+  .why-stats div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:28px 20px;text-align:center;}
+  .why-stats .n{font-family:var(--fdisp);font-size:52px;line-height:.85;letter-spacing:-.03em;}
+  .why-stats .l{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:10px;opacity:.85;}
+
+  /* COMPARE */
+  .compare{padding:96px 0;}
+  .nutcmp{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px;}
+  .nc{position:relative;padding:24px 14px 12px;border-radius:22px;text-align:center;}
+  .nc.win{border:2px solid var(--crimson);}
+  .nc-bowl{width:160px;height:160px;max-width:84%;aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;background:var(--paper);}
+  .nc-bowl img{width:100%;height:100%;object-fit:cover;}
+  .nc-name{margin:18px 0 12px;font-family:var(--fdisp);text-transform:uppercase;line-height:1.05;}
+  .nc-name b{display:block;font-size:22px;color:var(--ink);}
+  .nc.win .nc-name b{color:var(--crimson);}
+  .nc-name span{display:block;font-size:18px;color:var(--ink);}
+  .nc-stat{padding:12px 0;border-top:1px solid var(--hair);}
+  .nc-l{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);}
+  .nc-v{font-family:var(--fdisp);font-size:24px;margin-top:4px;letter-spacing:-.02em;}
+  .foot{font-family:'JetBrains Mono';font-size:11px;color:var(--mute);text-align:center;margin-top:30px;}
+
+  /* INGREDIENTS (tint band, 2-col list) */
+  .ingr{background:var(--paper);padding:96px 0;}
+  .ingr-card{max-width:1040px;margin:44px auto 0;background:#fff;border-radius:24px;padding:34px 44px 22px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;}
+  .ir{padding:14px 0;border-top:1px solid var(--hair);}
+  .ir .t{display:flex;justify-content:space-between;align-items:baseline;}
+  .ir .nm{font-weight:700;font-size:16px;}
+  .ir .pct{font-family:var(--fdisp);font-size:16px;}
+  .ir .bar{height:7px;background:var(--hair);border-radius:4px;margin-top:8px;overflow:hidden;}
+  .ir .bar i{display:block;height:100%;background:var(--crimson);border-radius:4px;}
+  .ir.no{opacity:.45;}
+  .ir.no .nm{text-decoration:line-through;}
+
+  /* LIFESTYLE */
+  .life{padding:96px 0;}
+  .life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+  .lc{background:#0e0e10;border-radius:22px;overflow:hidden;color:#fff;}
+  .lc .ph{height:230px;overflow:hidden;}
+  .lc .ph img{width:100%;height:100%;object-fit:cover;}
+  .lc .body{padding:24px;}
+  .lc .body h3{font-family:var(--fdisp);font-size:22px;text-transform:uppercase;letter-spacing:-.01em;margin:0;}
+  .lc .body p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.74);margin:10px 0 0;}
+
+  /* NUTRITION (6-up) */
+  .nut{background:var(--paper);padding:96px 0;}
+  .nut .toggle{display:flex;gap:6px;max-width:520px;margin:36px auto 0;background:#fff;border:1px solid var(--hair);padding:6px;border-radius:999px;}
+  .nut .toggle button{flex:1;border:0;background:none;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:12px;border-radius:999px;cursor:pointer;color:var(--ink);}
+  .nut .toggle button.on{background:var(--crimson);color:#fff;}
+  .nut-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;max-width:1100px;margin:28px auto 0;align-items:stretch;}
+  /* protein hero: tall left tile spanning both rows */
+  .ncell.hero{grid-column:1;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;padding:34px 30px;background:var(--crimson);border:1.5px solid rgba(255,255,255,.5);color:#fff;overflow:hidden;position:relative;box-shadow:0 18px 44px rgba(60,8,10,.34);}
+  .ncell.hero::after{content:'';position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.1);}
+  .ncell.hero .tagk{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;position:relative;z-index:1;}
+  .ncell.hero .v{font-size:96px;line-height:.85;color:#fff;position:relative;z-index:1;}
+  .ncell.hero .l{font-size:13px;letter-spacing:.14em;color:#fff;margin-top:6px;position:relative;z-index:1;}
+  .ncell.hero .hnote{font-family:'Assistant',sans-serif;font-size:14px;line-height:1.4;color:rgba(255,255,255,.92);margin-top:18px;position:relative;z-index:1;text-transform:none;letter-spacing:0;}
+  .ncell.hero:hover{transform:translateY(-4px);box-shadow:0 26px 56px rgba(60,8,10,.42);}
+  .ncell{background:#fff;border:1.5px solid var(--crimson);border-radius:18px;padding:26px 14px;text-align:center;box-shadow:0 18px 44px rgba(60,8,10,.34);transition:background .2s,color .2s,transform .2s,box-shadow .2s;}
+  .ncell.acc{background:#fff;border-color:var(--crimson);color:var(--crimson);}
+  .ncell .v{font-family:var(--fdisp);font-size:38px;letter-spacing:-.02em;color:var(--crimson);}
+  .ncell.acc .v{color:var(--crimson);}
+  .ncell .l{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--crimson);margin-top:8px;font-weight:700;}
+  .ncell{cursor:pointer;}
+  .ncell .dv{max-height:0;opacity:0;overflow:hidden;transition:max-height .3s ease,opacity .3s ease,margin .3s ease;}
+  .ncell:hover,.ncell.acc:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-4px);box-shadow:0 22px 50px rgba(0,0,0,.4);}
+  .ncell:hover .v,.ncell:hover .l{color:#fff;}
+  .ncell:hover .dv,.ncell.show .dv{opacity:1;max-height:46px;margin-top:12px;}
+  .ncell .dv .dvbar{height:6px;border-radius:4px;background:rgba(175,39,47,.16);overflow:hidden;}
+  .ncell:hover .dv .dvbar{background:rgba(255,255,255,.3);}
+  .ncell .dv .dvbar i{display:block;height:100%;width:0;background:var(--crimson);border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1);}
+  .ncell:hover .dv .dvbar i{background:#fff;}
+  .ncell .dv .dvt{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:6px;}
+  .ncell:hover .dv .dvt{color:rgba(255,255,255,.9);}
+
+  /* REVIEWS */
+  .rev{padding:96px 0;}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;}
+  .rc{border:1px solid var(--hair);border-radius:20px;padding:26px;}
+  .rc .stars{color:var(--crimson);font-family:var(--fdisp);font-size:15px;letter-spacing:.04em;}
+  .rc .t{font-family:var(--fdisp);font-size:17px;text-transform:uppercase;margin:10px 0 8px;}
+  .rc .q{font-size:14px;line-height:1.55;color:var(--ink-2);}
+  .rc .au{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:14px;display:flex;justify-content:space-between;}
+  .rc .au .v{color:var(--crimson);}
+
+  /* FAQ */
+  .faq{background:var(--paper);padding:96px 0;}
+  .faq-grid{max-width:900px;margin:44px auto 0;}
+  .faq-q{border-top:1px solid var(--hair);padding:22px 0;cursor:pointer;}
+  .faq-q:last-child{border-bottom:1px solid var(--hair);}
+  .faq-q .qq{display:flex;justify-content:space-between;align-items:center;font-family:var(--fdisp);font-size:19px;text-transform:uppercase;letter-spacing:-.01em;}
+  .faq-q .qq .pl{color:var(--crimson);font-size:24px;}
+  .faq-q .aa{font-size:14px;line-height:1.6;color:var(--ink-2);max-height:0;overflow:hidden;transition:max-height .3s,margin .3s;}
+  .faq-q.open .aa{max-height:200px;margin-top:14px;}
+  .faq-q.open .pl{transform:rotate(45deg);}
+
+  /* MORE PRODUCTS SLIDER */
+  .more{padding:96px 0;}
+  .more-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;}
+  .more-head .ar{display:flex;gap:10px;}
+  .more-head .ar button{width:48px;height:48px;border:1.5px solid var(--ink);background:#fff;border-radius:50%;cursor:pointer;font-size:18px;color:var(--ink);transition:background .15s,color .15s;}
+  .more-head .ar button:hover{background:var(--ink);color:#fff;}
+  .more-rail{display:flex;gap:20px;overflow-x:auto;margin-top:40px;padding-bottom:8px;scroll-behavior:smooth;scroll-snap-type:x mandatory;}
+  .more-rail::-webkit-scrollbar{height:0;}
+  .mcard{flex:0 0 300px;scroll-snap-align:start;border:1px solid var(--hair);border-radius:22px;overflow:hidden;background:#fff;transition:transform .2s,box-shadow .2s;text-decoration:none;color:inherit;}
+  .mcard:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(26,23,20,.1);}
+  .mcard .mp{aspect-ratio:1;overflow:hidden;background:var(--paper);position:relative;}
+  .mcard .mp img{width:100%;height:100%;object-fit:cover;}
+  .mcard .mp .tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--crimson);font-family:var(--fdisp);font-size:10px;letter-spacing:.05em;padding:6px 11px;border-radius:999px;}
+  .mcard .mb{padding:18px 18px 22px;}
+  .mcard .mn{font-family:var(--fdisp);font-size:19px;text-transform:uppercase;letter-spacing:-.01em;}
+  .mcard .mf{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:5px;}
+  .mcard .mrow{display:flex;align-items:center;justify-content:space-between;margin-top:16px;}
+  .mcard .mpr{font-family:var(--fdisp);font-size:18px;}
+  .mcard .madd{background:var(--crimson);color:#fff;border:0;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:10px 14px;border-radius:10px;cursor:pointer;}
+
+  /* CLOSER */
+  .closer{background:var(--crimson);color:#fff;text-align:center;padding:104px 0;}
+  .closer h2{font-family:var(--fdisp);font-size:clamp(48px,6vw,80px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase;margin:14px 0 26px;}
+  .closer h2 em{font-style:normal;-webkit-text-stroke:1.5px #fff;color:transparent;}
+  .closer .btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--crimson);font-family:var(--fdisp);font-size:16px;letter-spacing:.04em;text-transform:uppercase;padding:20px 36px;border-radius:16px;}
+  .closer .sm{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-top:18px;}
+
+  /* FOOTER */
+  .bigmark{background:var(--accent);color:#fff;text-align:center;padding:74px 16px 64px;overflow:hidden;}
+  .bigmark-tag{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.92;margin-bottom:16px;}
+  .bigmark-word{font-family:var(--fdisp);font-weight:900;text-transform:uppercase;letter-spacing:-.05em;line-height:.82;font-size:clamp(60px,15vw,240px);color:#fff;white-space:nowrap;}
+  .footer{background:#100E0C;color:#fff;padding:56px 0 36px;}
+  .footer .in{max-width:1280px;margin:0 auto;padding:0 48px;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;}
+  .footer .logo{font-family:var(--fdisp);font-size:28px;}
+  .footer .blurb{font-size:13px;color:rgba(255,255,255,.6);max-width:300px;margin-top:12px;line-height:1.55;}
+  .footer h4{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:0 0 12px;}
+  .footer a{display:block;font-size:14px;color:rgba(255,255,255,.85);padding:5px 0;}
+  .legal{max-width:1280px;margin:36px auto 0;padding:20px 48px 0;border-top:1px solid rgba(255,255,255,.12);font-family:'JetBrains Mono';font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);display:flex;justify-content:space-between;}
+
+  @media (max-width:900px){
+    .wrap,.nav .in,.why .in,.footer .in,.legal{padding-left:22px;padding-right:22px;}
+    .nav .links{display:none;}
+    .top-grid{grid-template-columns:1fr;gap:32px;}
+    .gallery{position:static;}
+    .buy h1{font-size:44px;}
+    .why-top{grid-template-columns:1fr;gap:24px;}
+    .why-stats{grid-template-columns:repeat(2,1fr);}
+    .nutcmp{grid-template-columns:repeat(2,1fr);}
+    .ingr-card{grid-template-columns:1fr;padding:24px;}
+    .life-grid{grid-template-columns:1fr;}
+    .nut-grid{grid-template-columns:repeat(3,1fr);}
+    .rev-grid{grid-template-columns:1fr;}
+  }
+
+/* animated gradient footer */
+.footer{position:relative;overflow:hidden;}
+.footer::before{content:"";position:absolute;inset:0;z-index:0;opacity:.55;pointer-events:none;background:linear-gradient(120deg,#AF272F,#8E1F26,#1A1714,#AF272F);background-size:300% 300%;animation:ftrflow 16s ease infinite;}
+.footer > *{position:relative;z-index:1;}
+@keyframes ftrflow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* dynamic hover polish + readability floor */
+a,button{transition:transform .18s ease, color .18s ease, background .18s ease, box-shadow .18s ease;}
+.card:hover,.col-card:hover,.mcard:hover,.nc.win:hover,.rc:hover,.lc:hover{transform:translateY(-4px);}
+.atc:active,.g-btn:active,.add:active,.madd:active{transform:scale(.97);}
+.cmp-foot,.foot,.nc-l,.trust .l,.mf{font-size:11px !important;}
+</style>
+
+<style id="pm-baked">.nav .in,.m-nav{background:#fff !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;box-shadow:0 6px 20px rgba(26,23,20,.10) !important;}.nav{background:transparent !important;box-shadow:none !important;}:root,body{--ink:#AF272F !important;--ink-2:#AF272F !important;--mute:#C97B80 !important;--hair:#F1DADC !important;--paper:#FFFFFF !important;--bg:#FFFFFF !important;--accent:#AF272F !important;--accent-deep:#8E1F26 !important;}body{background:#fff !important;}.announce,.m-announce{background:#fff !important;color:#AF272F !important;border-bottom:1px solid #F1DADC !important;margin:0 !important;}.announce b,.m-announce b{color:#AF272F !important;}.game{background:linear-gradient(135deg,#8E1F26 0%,#AF272F 45%,#C9332B 100%) !important;}.game-dots{background-image:radial-gradient(rgba(142,31,38,.5) 2px,transparent 2.5px) !important;}.footer::before{background:linear-gradient(120deg,#AF272F,#8E1F26,#C9332B,#AF272F) !important;background-size:300% 300% !important;}.occ-expand::before{background:linear-gradient(180deg,rgba(142,31,38,.34) 0%,rgba(142,31,38,.52) 28%,rgba(142,31,38,.86) 66%,rgba(142,31,38,.96) 100%) !important;}.occ-tile.active::after{background:linear-gradient(180deg,rgba(142,31,38,0) 40%,rgba(142,31,38,.55) 100%) !important;}.announce,.m-announce{background:#AF272F !important;color:#fff !important;border-bottom:0 !important;}.announce b,.m-announce b{color:#fff !important;}</style>
+</head>
+<body>
+
+  <div class="announce">FREE SHIPPING OVER ₹499 · <b>₹50 OFF</b> YOUR FIRST BOX · CODE FRESH50</div>
+
+  <header class="nav">
+    <div class="in">
+      <a class="logo" href="crimson/Promunch Home v2.html"><img src="assets/logo-promunch.png" alt="Promunch"></a>
+      <nav class="links">
+        <a href="crimson/Promunch Home v2.html#compare">Why us</a>
+        <a href="crimson/Promunch Collection.html">Shop</a>
+        <a class="on" href="#">Edamame</a>
+        <a href="crimson/Promunch Home v2.html#ugc">@promunch</a>
+      </nav>
+      <a class="cart" href="#" aria-label="Cart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L22 7H6"></path><circle cx="9" cy="21" r="1"></circle><circle cx="18" cy="21" r="1"></circle></svg></a>
+    </div>
+  </header>
+
+  <!-- TOP FOLD -->
+  <section class="top">
+    <div class="wrap top-grid">
+      <div class="gallery">
+        <div class="gal-main">
+          <img id="galImg" src="assets/masala-mania.jpg" alt="Promunch Masala Mania Edamame" />
+          <div class="gal-badge">★ INDIA'S 1ST</div>
+          <div class="gal-tag">42g PROTEIN</div>
+        </div>
+        <div class="gal-thumbs" id="galThumbs">
+          <button class="on" data-img="assets/masala-mania.jpg"><img src="assets/masala-mania.jpg" alt=""></button>
+          <button data-img="assets/pack-masala.png"><img src="assets/pack-masala.png" alt=""></button>
+          <button data-img="assets/hero-bowl-filled.png"><img src="assets/hero-bowl-filled.png" alt=""></button>
+        </div>
+      </div>
+
+      <div class="buy">
+        <div class="crumb">Snacks · Protein Namkeen · Edamame</div>
+        <h1>Masala<br>Mania<br><em>Edamame.</em></h1>
+        <div class="rate"><span class="stars">★★★★★</span> <span><b>4.8</b> · 2,431 munchers</span></div>
+        <p class="lede">Bold, spicy, addictive — and quietly the highest-protein snack in your drawer. Roasted in olive oil, never fried. Bye bye protein bars.</p>
+        <div class="chips"><div><b>42g</b> protein</div><div><b>428</b> kcal</div><div>Olive oil roasted</div><div>0 palm oil</div></div>
+
+        <div class="sel-lbl">★ Choose your flavour</div>
+        <div class="flavors">
+          <button class="fl-on"><span class="fn">Masala Mania</span><span class="fp">42g protein</span></button>
+          <a href="crimson/Promunch PDP Indori Chatka.html"><span class="fn">Indori Chatka</span><span class="fp">40g protein</span></a>
+          <a href="crimson/Promunch PDP Himalayan Rock Salt.html"><span class="fn">Rock Salt</span><span class="fp">46g protein</span></a>
+        </div>
+
+        <div class="sel-lbl">★ Choose your plan</div>
+        <div class="plan" id="plan">
+          <div class="opt" data-now="₹600"><div class="t">One-time</div><div class="p">₹600</div><div class="s">6 packs · ₹100 / pack</div></div>
+          <div class="opt on" data-now="₹510"><div class="save">SAVE 15%</div><div class="t">Subscribe monthly</div><div class="p">₹510<s>₹600</s></div><div class="s">6 packs · skip anytime</div></div>
+        </div>
+
+        <div class="buy-row">
+          <div class="stepper"><button id="qMinus">−</button><b id="qVal">1</b><button id="qPlus">+</button></div>
+          <button class="atc">Add to cart · <span id="atcPrice">₹510</span></button>
+        </div>
+
+        <div class="trust">
+          <div><div class="ic">⚡</div><div class="v">2-Day</div><div class="l">Free shipping</div></div>
+          <div><div class="ic">↺</div><div class="v">Easy</div><div class="l">15-day returns</div></div>
+          <div><div class="ic">✓</div><div class="v">FSSAI</div><div class="l">Certified</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marq"><span>BYE BYE PROTEIN BARS <i>✦</i> MAKHANA WHO? <i>✦</i> BAKED NOT FRIED <i>✦</i> NO PALM OIL <i>✦</i> NO MAIDA <i>✦</i> CHIPS COULD NEVER <i>✦</i> BYE BYE PROTEIN BARS <i>✦</i> MAKHANA WHO? <i>✦</i> BAKED NOT FRIED <i>✦</i> NO PALM OIL <i>✦</i> NO MAIDA <i>✦</i> CHIPS COULD NEVER <i>✦</i> </span></div>
+
+  <!-- WHY -->
+  <section class="why">
+    <div class="in">
+      <div class="why-top">
+        <div>
+          <div class="kicker">★ Why do people even eat makhana?</div>
+          <h2>Stop <span class="strike">killing</span> your cravings.</h2>
+        </div>
+        <p>For thirty years namkeen meant palm oil, maida and a 6pm sugar crash. We rebuilt it from scratch — real protein, real crunch, real masala. The snack your dadi approves of and your macros thank you for.</p>
+      </div>
+      <div class="nut-grid" id="nutGrid">
+        <div class="ncell acc hero">
+          <div class="tagk">★ The whole point</div>
+          <div><div class="v">42.7g</div><div class="l">Protein / 100g</div></div>
+          <div class="hnote">More protein than peanuts, makhana, or a protein bar &mdash; the highest in its class, baked never fried.</div>
+        </div>
+        <div class="ncell" data-dv="22"><div class="v">431</div><div class="l">Calories</div><div class="dv"><div class="dvbar"><i></i></div><div class="dvt">light for a full 100g</div></div></div>
+        <div class="ncell" data-dv="27"><div class="v">26.75g</div><div class="l">Carbs</div><div class="dv"><div class="dvbar"><i></i></div><div class="dvt">slow-burn energy</div></div></div>
+        <div class="ncell" data-dv="51"><div class="v">12.83g</div><div class="l">Fibre</div><div class="dv"><div class="dvbar"><i></i></div><div class="dvt">genuinely high fibre</div></div></div>
+        <div class="ncell" data-dv="24"><div class="v">16.32g</div><div class="l">Fat</div><div class="dv"><div class="dvbar"><i></i></div><div class="dvt">no palm oil, good fats</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="compare">
+    <div class="wrap">
+      <div class="sh">
+        <div class="kicker">★ The munchy math</div>
+        <h2>The math is <em>brutal.</em></h2>
+        <p>Per 100g, against the snacks you'd usually reach for.</p>
+      </div>
+      <div class="nutcmp">
+        <div class="nc win">
+          <div class="nc-bowl"><img src="assets/cmp-promunch.jpg" alt="Promunch Edamame"></div>
+          <div class="nc-name"><b>PROMUNCH</b><span>Edamame</span></div>
+          <div class="nc-stat"><div class="nc-l">Protein</div><div class="nc-v">42.9g</div></div>
+          <div class="nc-stat"><div class="nc-l">Fibre</div><div class="nc-v">12.3g</div></div>
+          <div class="nc-stat"><div class="nc-l">Calories</div><div class="nc-v">428 kcal</div></div>
+          <div class="nc-stat"><div class="nc-l">Fat</div><div class="nc-v">15.86g</div></div>
+        </div>
+        <div class="nc">
+          <div class="nc-bowl"><img src="assets/cmp-makhana.jpg" alt="Makhana"></div>
+          <div class="nc-name"><b>Makhana</b></div>
+          <div class="nc-stat"><div class="nc-l">Protein</div><div class="nc-v">7.8g</div></div>
+          <div class="nc-stat"><div class="nc-l">Fibre</div><div class="nc-v">11.8g</div></div>
+          <div class="nc-stat"><div class="nc-l">Calories</div><div class="nc-v">480 kcal</div></div>
+          <div class="nc-stat"><div class="nc-l">Fat</div><div class="nc-v">18.5g</div></div>
+        </div>
+        <div class="nc">
+          <div class="nc-bowl"><img src="assets/food-chips.png" alt="Potato Chips"></div>
+          <div class="nc-name"><b>Potato Chips</b></div>
+          <div class="nc-stat"><div class="nc-l">Protein</div><div class="nc-v">7.2g</div></div>
+          <div class="nc-stat"><div class="nc-l">Fibre</div><div class="nc-v">5.2g</div></div>
+          <div class="nc-stat"><div class="nc-l">Calories</div><div class="nc-v">537 kcal</div></div>
+          <div class="nc-stat"><div class="nc-l">Fat</div><div class="nc-v">33.1g</div></div>
+        </div>
+        <div class="nc">
+          <div class="nc-bowl"><img src="assets/cmp-peanuts.jpg" alt="Peanuts"></div>
+          <div class="nc-name"><b>Peanuts</b></div>
+          <div class="nc-stat"><div class="nc-l">Protein</div><div class="nc-v">23.1g</div></div>
+          <div class="nc-stat"><div class="nc-l">Fibre</div><div class="nc-v">5.38g</div></div>
+          <div class="nc-stat"><div class="nc-l">Calories</div><div class="nc-v">558 kcal</div></div>
+          <div class="nc-stat"><div class="nc-l">Fat</div><div class="nc-v">40.26g</div></div>
+        </div>
+      </div>
+      <div class="foot">*Per 100g. Values are typical and subject to natural variation.</div>
+    </div>
+  </section>
+
+  <!-- INGREDIENTS -->
+  <section class="ingr">
+    <div class="wrap">
+      <div class="sh">
+        <div class="kicker">★ What's actually in the jar</div>
+        <h2>The honest <em>label.</em></h2>
+      </div>
+      <div class="ingr-card">
+        <div class="ir"><div class="t"><span class="nm">Soy crispies</span><span class="pct">42%</span></div><div class="bar"><i style="width:42%"></i></div></div>
+        <div class="ir"><div class="t"><span class="nm">Roasted chickpea</span><span class="pct">28%</span></div><div class="bar"><i style="width:28%"></i></div></div>
+        <div class="ir"><div class="t"><span class="nm">Whey protein isolate</span><span class="pct">15%</span></div><div class="bar"><i style="width:15%"></i></div></div>
+        <div class="ir"><div class="t"><span class="nm">Indian masala blend</span><span class="pct">12%</span></div><div class="bar"><i style="width:12%"></i></div></div>
+        <div class="ir"><div class="t"><span class="nm">Olive oil + sea salt</span><span class="pct">3%</span></div><div class="bar"><i style="width:3%"></i></div></div>
+        <div class="ir no"><div class="t"><span class="nm">Palm oil</span><span class="pct">none</span></div><div class="bar"></div></div>
+        <div class="ir no"><div class="t"><span class="nm">Maida</span><span class="pct">none</span></div><div class="bar"></div></div>
+        <div class="ir no"><div class="t"><span class="nm">Apologies</span><span class="pct">none</span></div><div class="bar"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFESTYLE -->
+  <section class="life">
+    <div class="wrap">
+      <div class="sh">
+        <div class="kicker">★ Built for every kind of hunger</div>
+        <h2>Snack <em>smarter.</em></h2>
+      </div>
+      <div class="life-grid">
+        <div class="lc"><div class="ph"><img src="assets/desk-3pm.jpg" alt="3pm desk snack"></div><div class="body"><h3>3pm at the desk</h3><p>When you need crunch but a third coffee will end you.</p></div></div>
+        <div class="lc"><div class="ph"><img src="assets/post-gym.jpg" alt="Post gym"></div><div class="body"><h3>Post-gym fuel</h3><p>More protein than your shake — tastes like food, not chalk.</p></div></div>
+        <div class="lc"><div class="ph"><img src="assets/couch-11pm.jpg" alt="11pm couch"></div><div class="body"><h3>11pm. Couch. Netflix.</h3><p>Eat the whole pack. We genuinely don't mind.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="rev">
+    <div class="wrap">
+      <div class="sh">
+        <div class="kicker">★ 2,431 munchers</div>
+        <h2>Real crunch. <em>Real reviews.</em></h2>
+      </div>
+      <div class="rev-grid">
+        <div class="rc"><div class="stars">★★★★★</div><div class="t">Midnight snack saved.</div><div class="q">"Finally a snack I can eat at 11pm without guilt-spiraling. Tastes better than Kurkure, swear to god."</div><div class="au"><span>Ananya R · Mumbai</span><span class="v">Verified</span></div></div>
+        <div class="rc"><div class="stars">★★★★★</div><div class="t">Replaced my Lay's.</div><div class="q">"4pm chai used to be Lay's territory. Now it's Promunch. 42g protein per 100g? Absolute unit."</div><div class="au"><span>Arjun K · Bengaluru</span><span class="v">Verified</span></div></div>
+        <div class="rc"><div class="stars">★★★★★</div><div class="t">Gym bag essential.</div><div class="q">"Crunch hits harder than any protein bar. The Masala Mania is unhinged in the best way."</div><div class="au"><span>Neha S · Delhi</span><span class="v">Verified</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="wrap">
+      <div class="sh">
+        <div class="kicker">★ The fine print, minus the fine</div>
+        <h2>Quick <em>answers.</em></h2>
+      </div>
+      <div class="faq-grid" id="faq">
+        <div class="faq-q open"><div class="qq"><span>How is it actually 42g protein per 100g?</span><span class="pl">+</span></div><div class="aa">A blend of soy crispies, roasted chickpea and whey isolate. Genuinely high protein — not a rounding-up marketing claim.</div></div>
+        <div class="faq-q"><div class="qq"><span>Is it really baked, not fried?</span><span class="pl">+</span></div><div class="aa">Yes — roasted in olive oil at low temperature. The crunch you remember, none of the grease.</div></div>
+        <div class="faq-q"><div class="qq"><span>How long does it stay fresh?</span><span class="pl">+</span></div><div class="aa">6 months sealed. Once opened, finish within a week — though that's rarely a problem.</div></div>
+        <div class="faq-q"><div class="qq"><span>Can I skip a subscription month?</span><span class="pl">+</span></div><div class="aa">Skip, swap or cancel anytime from your account. No lock-ins, no awkward calls.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE PRODUCTS SLIDER -->
+  <section class="more">
+    <div class="wrap">
+      <div class="more-head">
+        <div class="sh" style="text-align:left;margin:0;">
+          <div class="kicker">★ Don't stop at one</div>
+          <h2>More to <em>munch.</em></h2>
+        </div>
+        <div class="ar"><button id="mPrev" aria-label="Previous">‹</button><button id="mNext" aria-label="Next">›</button></div>
+      </div>
+      <div class="more-rail" id="moreRail">
+        <a class="mcard" href="crimson/Promunch PDP Indori Chatka.html">
+          <div class="mp"><img src="assets/indori-chatka.jpg" alt="Indori Chatka"><span class="tag">40g protein</span></div>
+          <div class="mb"><div class="mn">Indori Chatka</div><div class="mf">Edamame · tangy &amp; fiery</div><div class="mrow"><span class="mpr">₹120</span><span class="madd">View</span></div></div>
+        </a>
+        <a class="mcard" href="crimson/Promunch PDP Himalayan Rock Salt.html">
+          <div class="mp"><img src="assets/himalayan-rock-salt.jpg" alt="Himalayan Rock Salt"><span class="tag">46g protein</span></div>
+          <div class="mb"><div class="mn">Himalayan Rock Salt</div><div class="mf">Edamame · clean &amp; minerally</div><div class="mrow"><span class="mpr">₹120</span><span class="madd">View</span></div></div>
+        </a>
+        <a class="mcard" href="crimson/Promunch Collection.html#soya">
+          <div class="mp"><img src="assets/soya-crunchies.webp" alt="Soya Crunchies"><span class="tag">50g protein</span></div>
+          <div class="mb"><div class="mn">Soya Crunchies</div><div class="mf">Roasted · 4 flavours</div><div class="mrow"><span class="mpr">₹199</span><span class="madd">View</span></div></div>
+        </a>
+        <a class="mcard" href="crimson/Promunch Collection.html#rest">
+          <div class="mp"><img src="assets/rest-snacks.webp" alt="Soya Chips & Sticks"><span class="tag">Ricebran oil</span></div>
+          <div class="mb"><div class="mn">Soya Chips &amp; Sticks</div><div class="mf">Light &amp; chatpata</div><div class="mrow"><span class="mpr">₹149</span><span class="madd">View</span></div></div>
+        </a>
+        <a class="mcard" href="crimson/Promunch Collection.html">
+          <div class="mp"><img src="assets/masala-mania.jpg" alt="Assorted box"><span class="tag">Best value</span></div>
+          <div class="mb"><div class="mn">The Variety Box</div><div class="mf">All 3 edamame flavours</div><div class="mrow"><span class="mpr">₹340</span><span class="madd">View</span></div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSER -->
+  <section class="closer">
+    <div class="wrap">
+      <div class="kicker" style="color:#fff;opacity:.85;">★ One last thing</div>
+      <h2>Your 4pm <em>just got better.</em></h2>
+      <a class="btn" href="#">Add to cart · ₹510 →</a>
+      <div class="sm">Free shipping · 15-day returns · cancel anytime</div>
+    </div>
+  </section>
+
+  <section class="bigmark">
+    <div class="bigmark-tag">★ Your munchy pal</div>
+    <div class="bigmark-word">PROMUNCH</div>
+  </section>
+
+  <footer class="footer">
+    <div class="in">
+      <div>
+        <div class="logo">PROMUNCH</div>
+        <div class="blurb">India's first protein namkeen. Baked, never fried. No palm oil, no maida, no apologies.</div>
+      </div>
+      <div><h4>Shop</h4><a href="crimson/Promunch Collection.html">Soya Crunchies</a><a href="#">Edamame</a><a href="crimson/Promunch Collection.html">All Snacks</a></div>
+      <div><h4>Company</h4><a href="crimson/Promunch Home v2.html">Home</a><a href="crimson/Promunch Home v2.html#compare">Why us</a><a href="crimson/Promunch Home v2.html#ugc">@promunch</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Promunch</span><span>FSSAI Certified · Made in India</span></div>
+  </footer>
+
+<script>
+(function(){
+  // floating nav: hide on scroll down, reveal on scroll up
+  var nav=document.querySelector('.nav'), lastY=0;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(y>140 && y>lastY) nav.classList.add('hidden');
+    else nav.classList.remove('hidden');
+    lastY=y;
+  },{passive:true});
+})();
+(function(){
+  // gallery thumbs
+  var thumbs=document.getElementById('galThumbs'), main=document.getElementById('galImg');
+  thumbs.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    thumbs.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on'); main.src=b.getAttribute('data-img');
+  });
+  // plan toggle
+  var plan=document.getElementById('plan'), atcP=document.getElementById('atcPrice'), qVal=document.getElementById('qVal');
+  var qty=1, unit=510;
+  function refresh(){ atcP.textContent='₹'+(unit*qty); }
+  plan.addEventListener('click',function(e){
+    var o=e.target.closest('.opt'); if(!o) return;
+    plan.querySelectorAll('.opt').forEach(function(x){x.classList.remove('on');});
+    o.classList.add('on'); unit=parseInt(o.getAttribute('data-now').replace(/[^0-9]/g,''),10); refresh();
+  });
+  document.getElementById('qMinus').addEventListener('click',function(){ if(qty>1){qty--;qVal.textContent=qty;refresh();} });
+  document.getElementById('qPlus').addEventListener('click',function(){ qty++;qVal.textContent=qty;refresh(); });
+  // (nutrition shows fixed per-100g values; no toggle)
+  // interactive nutrition: reveal % daily value on hover/tap
+  (function(){
+    var grid=document.getElementById('nutGrid'); if(!grid) return;
+    grid.querySelectorAll('.ncell').forEach(function(c){
+      var fill=c.querySelector('.dv .dvbar i'), dv=c.getAttribute('data-dv');
+      function show(){ if(fill) fill.style.width=Math.min(100,dv)+'%'; c.classList.add('show'); }
+      c.addEventListener('mouseenter',show);
+      c.addEventListener('click',function(){ show(); });
+    });
+  })();
+  // faq
+  document.getElementById('faq').addEventListener('click',function(e){
+    var q=e.target.closest('.faq-q'); if(!q) return; q.classList.toggle('open');
+  });
+  // more-products slider arrows
+  var rail=document.getElementById('moreRail');
+  document.getElementById('mPrev').addEventListener('click',function(){ rail.scrollBy({left:-320,behavior:'smooth'}); });
+  document.getElementById('mNext').addEventListener('click',function(){ rail.scrollBy({left:320,behavior:'smooth'}); });
+})();
+</script>
+<style>
+.pm-scrim{position:fixed;inset:0;background:rgba(17,17,17,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:90;}
+.pm-scrim.on{opacity:1;pointer-events:auto;}
+.pm-cart{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:90vw;background:#fff;z-index:91;transform:translateX(100%);transition:transform .36s cubic-bezier(.2,.85,.25,1);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(26,23,20,.2);}
+.pm-cart.on{transform:translateX(0);}
+.pm-cart h3{font-family:var(--fdisp);font-size:20px;text-transform:uppercase;margin:0;}
+.pm-ch{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--hair);}
+.pm-cx{width:36px;height:36px;border:1.5px solid var(--ink);border-radius:50%;background:#fff;cursor:pointer;font-size:15px;}
+.pm-citem{display:flex;gap:14px;padding:20px 24px;border-bottom:1px solid var(--hair);align-items:center;}
+.pm-citem img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--paper);}
+.pm-citem .nm{font-family:var(--fdisp);font-size:14px;text-transform:uppercase;}
+.pm-citem .mt{font-family:"JetBrains Mono";font-size:11px;color:var(--mute);margin-top:4px;}
+.pm-citem .pr{margin-left:auto;font-family:var(--fdisp);font-size:15px;}
+.pm-cf{margin-top:auto;padding:22px 24px;border-top:1px solid var(--hair);}
+.pm-crow{display:flex;justify-content:space-between;font-family:var(--fdisp);font-size:17px;text-transform:uppercase;margin-bottom:16px;}
+.pm-cbtn{display:block;width:100%;background:var(--crimson);color:#fff;border:0;border-radius:14px;padding:18px;font-family:var(--fdisp);font-size:14px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-align:center;}
+.pm-cbtn:hover{background:var(--crimson-deep);}
+</style><div class="pm-scrim" id="pmScrim"></div>
+<aside class="pm-cart" id="pmCart" aria-label="Cart">
+  <div class="pm-ch"><h3>Your cart</h3><button class="pm-cx" id="pmCx" aria-label="Close">✕</button></div>
+  <div class="pm-citem"><img src="assets/masala-mania.jpg" alt=""><div><div class="nm">Masala Mania</div><div class="mt">Subscribe · 6 packs</div></div><div class="pr">₹510</div></div>
+  <div class="pm-citem"><img src="assets/indori-chatka.jpg" alt=""><div><div class="nm">Indori Chatka</div><div class="mt">One-time · 6 packs</div></div><div class="pr">₹600</div></div>
+  <div class="pm-cf"><div class="pm-crow"><span>Subtotal</span><span>₹1,110</span></div><button class="pm-cbtn">Checkout →</button></div>
+</aside>
+<script>(function(){var c=document.getElementById("pmCart"),sc=document.getElementById("pmScrim"),cx=document.getElementById("pmCx");function op(){c.classList.add("on");sc.classList.add("on");}function cl(){c.classList.remove("on");sc.classList.remove("on");}document.querySelectorAll(".nav .cart").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();op();});});cx.addEventListener("click",cl);sc.addEventListener("click",cl);document.addEventListener("keydown",function(e){if(e.key==="Escape")cl();});})();</script>
+</body>
+</html>
